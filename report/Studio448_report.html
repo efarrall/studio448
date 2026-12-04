@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio 448 — Multi-Agent Game Studio</title>
+<style>
+  @page { size: letter; margin: 0.8in; }
+  body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 9.9pt;
+         line-height: 1.31; color: #1c1916; margin: 0; }
+  h1 { font-size: 24pt; line-height: 1.1; color: #b23a2e; margin: 0 0 6px 0; }
+  h2 { font-size: 15.5pt; color: #8a5a00; margin: 22px 0 7px 0;
+       border-bottom: 1.5px solid #e8c98a; padding-bottom: 3px; page-break-after: avoid; }
+  h3 { font-size: 11.6pt; color: #1c1916; margin: 14px 0 5px 0; page-break-after: avoid; }
+  p { margin: 0 0 7px 0; text-align: justify; }
+  ul, ol { margin: 3px 0 8px 20px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .subtitle { font-size: 12pt; color: #574b3d; margin-bottom: 14px; }
+  .meta { font-size: 9.2pt; color: #574b3d; border-top: 1px solid #d8c7a4;
+          border-bottom: 1px solid #d8c7a4; padding: 7px 0; margin: 10px 0 14px 0; text-align: left; }
+  .abstract { margin: 12px 0 10px 0; padding-left: 12px; font-size: 9.7pt; border-left: 3px solid #b23a2e; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px 0; font-size: 8.6pt; page-break-inside: avoid; }
+  th { background: #f3e7cd; color: #5c3b00; text-align: left; padding: 5px 6px;
+       border: 1px solid #c9ab73; }
+  td { padding: 4px 6px; border: 1px solid #d8c7a4; vertical-align: top; }
+  tr:nth-child(even) td { background: #fbf7ef; }
+  table.compact { font-size: 8.0pt; page-break-inside: avoid; }
+  table.compact td, table.compact th { padding: 2px 5px; }
+  .num { text-align: right; }
+  .fig { text-align: center; margin: 10px 0 8px 0; page-break-inside: avoid; }
+  .fig img { max-width: 100%; }
+  .cap { font-size: 8.6pt; color: #574b3d; margin-top: 3px; text-align: center; }
+  .callout { margin: 10px 0; padding-left: 12px; border-left: 3px solid #b23a2e; font-size: 9.6pt; }
+  .small { font-size: 8.8pt; color: #574b3d; }
+  .checklist p { margin: 2px 0 4px 0; font-size: 9.2pt; text-align: left; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.7pt; }
+  .pagebreak { page-break-before: always; }
+  .tag { display: inline-block; background: #f3e7cd; border: 1px solid #c9ab73;
+         padding: 1px 4px; font-size: 8pt; color: #5c3b00; }
+</style>
+</head>
+<body>
+
+<h1>Studio 448</h1>
+<div class="subtitle">A six-agent game studio that ships a three-wave <i>Pig vs Wolf</i> incremental</div>
+<div class="meta">
+  <b>CMPSC 448 — Multi-Agent AI for Solving Real-World Problems</b><br>
+  Final Project · December 4, 2026<br>
+  Team leader and sole member: <b>Eric Farrall</b> · Individual project<br>
+  Code, playable builds and audit logs: <code>studio448/</code> in the submission folder
+</div>
+
+<div class="abstract">
+<b>Abstract.</b> Small game studios must combine design, narrative, pixel art, playtesting and
+balancing under a deadline. A single language model can write a creative brief, but it cannot
+test whether the result is playable. We present <b>Studio 448</b>, a six-agent studio that designs,
+playtests and balances a short three-wave incremental game: three little pigs build straw, wood
+and brick houses while a wolf deadline closes in. The studio produces a structured game spec and
+a self-contained, playable pixel-art HTML build. We evaluate three conditions across three art
+directions: the full studio, a solo one-shot designer, and a solo designer with the same playtest
+tool. One-shot games were creative but <b>0% completable</b>; the playtest loop lifted completion
+to 91% for the solo designer and 96% for the full studio, with a 4× lower balance error and
+slightly stronger visual polish. Blind design scores tie at 4.0/5. The playtest loop is the main
+source of playability; the multi-agent studio's remaining edge is robustness and presentation.
+</div>
+
+<h3>How this report answers the project brief</h3>
+<div class="checklist">
+<p><b>Problem &amp; why multi-agent</b> (§1) — Game studios need different lenses and an independent playtester; a solo model can style a game but cannot tell whether it ships.</p>
+<p><b>Agent design</b> (§2.1) — Director, Mechanics, Narrative, UI/Pixel Artist, Playtester, Balancer — six distinct jobs, not six copies.</p>
+<p><b>Collaboration</b> (§2.2) — Structured JSON handoffs; Narrative and UI work in parallel; Playtester and Balancer iterate against evidence.</p>
+<p><b>Optimization</b> (§2.3) — Per-wave binary search on production to hit 100/115/130s; 120 bot runs; three policies.</p>
+<p><b>Evaluation</b>: dataset, metrics, baselines, results (§3) — 3 art directions × 3 conditions; 1,080 full-run bot playtests; completion, balance, design, visual, cost.</p>
+<p><b>Lessons</b> (§4) — The playtest loop beats the number of personas; specialization buys robustness/polish, not design novelty.</p>
+</div>
+
+<h2>1. Problem and motivation</h2>
+<p>A small game studio has one night to ship a short game. It needs a hook, a readable economy,
+a voice, pixel art, a playtest, and a balance pass. A single LLM can produce an impressive design
+document in one pass, but it has no way to know whether the numbers work: whether the player
+reaches the goal before the wolf, whether one strategy dominates, or whether the third wave is a
+wall. This is the real bottleneck in AI-assisted game design — not idea generation, but
+<b>closing the loop between design and play</b>.</p>
+
+<p>Studio 448 decomposes the problem the way a small team would. The roles are not cosmetic:
+the playtester's objective is to <i>break</i> the game, the balancer's objective is to make it
+survivable, and the UI designer's objective is to make the state readable under time pressure.
+Those objectives genuinely conflict, which is exactly why a committee is useful. The system asks:
+<i>does a multi-agent studio with a playtest loop produce a more playable, better-balanced game
+than a solo designer — and how much of the gain is the loop rather than the number of agents?</i></p>
+
+<p>We investigate three questions:</p>
+<ol>
+  <li><b>Playability:</b> can the studio ship a game that a player can actually finish?</li>
+  <li><b>Process:</b> is the gain from the playtest/balance loop, or from having more personas?</li>
+  <li><b>Quality:</b> does specialization improve design and visual quality enough to justify the extra cost?</li>
+</ol>
+<p><b>Contributions.</b> A six-agent studio with typed handoffs; a fixed three-wave engine that
+renders a JSON spec into playable pixel-art HTML; nine games, 1,080 playtests and a blind judge;
+and a candid finding: the playtest loop is the main driver, while specialisation adds robustness
+and polish.</p>
+
+<h2>2. Agent design and implementation</h2>
+<p>Designing a game is not one task. Studio 448 splits it into six jobs with different objectives,
+connected by a typed contract and a feedback loop: a pipeline, not a chat room.</p>
+<h3>2.1 Six agents, six jobs</h3>
+<table class="compact">
+  <tr><th style="width:16%">Agent</th><th style="width:30%">Job</th><th>What it owns</th></tr>
+  <tr><td><b>Director</b></td><td>Art direction, title, fable</td><td>Theme and the six-minute wolf deadline.</td></tr>
+  <tr><td><b>Mechanics</b></td><td>3 waves × (3 gens, 2 upgrades)</td><td>The run shape: straw → wood → brick.</td></tr>
+  <tr><td><b>Narrative</b></td><td>Pig voices, beats, win lines</td><td>The escalating fable and the joke at the end.</td></tr>
+  <tr><td><b>UI / Pixel Artist</b></td><td>Palette, 11 sprites, HUD</td><td>Readability: houses, pig, wolf, icons.</td></tr>
+  <tr><td><b>Playtester</b></td><td>120 runs, 3 policies</td><td>Survival, pace, per-wave wall, spread.</td></tr>
+  <tr><td><b>Balancer</b></td><td>Calibrates each wave</td><td>The 100/115/130s target inside the wolf clock.</td></tr>
+</table>
+
+<div class="fig">
+  <img src="fig_arch.png">
+  <div class="cap"><b>Figure 1.</b> Studio 448's handoff graph. Mechanics, Narrative and UI work
+  from the Director's brief; the Playtester measures; the Balancer tunes each wave; the loop
+  repeats until the game is shippable.</div>
+</div>
+
+<h3>2.2 Collaboration protocol</h3>
+<p>All handoffs are typed JSON, not free-form chat. That choice matters: it keeps the agents from
+drifting into pleasant prose and makes the result executable. The protocol is:</p>
+<ol>
+  <li><b>Brief.</b> The Director receives one art-direction brief and writes title, tagline,
+      narrative, antagonist and a palette hint.</li>
+  <li><b>Mechanics.</b> The Mechanics Designer turns the brief into three waves, each with a
+      pig, house, resource, goal, wolf deadline, three generators, two upgrades and two beats.</li>
+  <li><b>Parallel specialists.</b> Narrative and UI work at the same time from the mechanics:
+      Narrative writes the voices and milestone beats; UI chooses the palette and draws eleven
+      8×8 sprites plus HUD notes. Parallelism is real here: neither needs the other's output.</li>
+  <li><b>Playtest.</b> The Playtester runs the game with three policies (greedy, generator-first,
+      clicker) over 120 seeded runs. It reports completion, per-wave survival, median pace,
+      policy spread and upgrade diversity.</li>
+  <li><b>Balance.</b> The Balancer reads the report, names the priority wave, and calls a
+      calibration tool that binary-searches each wave's production multiplier. The loop is
+      repeated until the wave medians are close to 100/115/130 seconds.</li>
+  <li><b>Ship.</b> The final spec is rendered into a single self-contained HTML file, with the
+      three houses, pig, wolf, wolf timer and 8×8 art embedded.</li>
+</ol>
+<p><b>Conflict resolution.</b> The Mechanics Designer wants a fantasy; the Playtester wants
+survival; the Balancer has the final numbers. If they disagree, playtest evidence wins: the
+Balancer may change costs and production but cannot change the Director's theme or the
+Narrative's voice. The UI designer owns the palette; the engine owns the canonical silhouettes
+for pig, wolf and houses, so the game stays readable even when a freeform 8×8 sprite is too
+abstract. This is a deliberate separation between <i>art direction</i> and <i>legibility</i>.</p>
+
+<h3>2.3 Optimisation: the playtest loop is the product</h3>
+<p>A one-shot LLM economy is almost never calibrated. In our first pass, every studio draft
+completed <b>0%</b> of runs; the wolf reached the house before any pig finished. The Balancer's
+loop is the optimisation that changes the outcome:</p>
+<ul>
+  <li><b>Per-wave calibration.</b> Each wave is tuned independently by a binary search on a
+      production multiplier. The target is a 100s / 115s / 130s median, with 150s / 150s / 180s
+      wolf deadlines. The search runs 11 iterations per wave on 24 playtests each.</li>
+  <li><b>Three policies.</b> Greedy (best return on investment), generator-first (idle-friendly)
+      and clicker (click-upgrade-first) expose economies that only work for one play style.</li>
+  <li><b>Balance metrics.</b> We reward completion, low absolute error from the target pace, and
+      a small spread between policies. A game that only the greedy bot can finish is not balanced.</li>
+  <li><b>Cost.</b> The full studio uses five LLM calls per game plus one deterministic calibration
+      tool; the solo designer uses two calls. The extra calls buy robustness, not raw idea count.</li>
+</ul>
+
+<h3>2.4 The game and the build</h3>
+<p>The fixed engine is a short incremental: click to gather, buy three generators, buy two
+upgrades, and fill the house bar before the wolf bar fills. Clearing a wave starts the next pig
+with a fresh economy; the third wave is the brick house. The engine is deliberately small so the
+agents' design choices are visible: costs, production, multipliers, goals and deadlines. Every
+game is a single HTML file with embedded JSON and sprites; no server, no network, no external
+assets. The UI uses a 6-color palette, pixelated 8×8 sprites, chunky borders and a visible wolf
+meter. The player can click or hold to gather; the wolf timer creates the six-minute pressure.</p>
+
+<div class="fig">
+  <img src="fig_game.png">
+  <div class="cap"><b>Figure 2.</b> The Arcade Cartridge build: three wave slots, a pig in the yard,
+  the wolf advancing on the right, house progress, generators and upgrades. Playable HTML is in
+  <code>games/arcade_studio.html</code>.</div>
+</div>
+
+<div class="fig">
+  <img src="fig_waves.png">
+  <div class="cap"><b>Figure 3.</b> The three-wave arc in the Storybook build: straw (Pip),
+  wood (Bramble), brick (Clover), each with its own goal, wolf deadline and target pace.</div>
+</div>
+
+<h2 class="pagebreak">3. Evaluation</h2>
+<h3>3.1 Dataset, conditions and metrics</h3>
+<p>There is no external dataset: the “dataset” is three art-direction briefs and the generated
+games. We evaluate three conditions on each brief:</p>
+<ul>
+  <li><b>Studio 448:</b> six agents + playtest/balance loop (5 LLM calls + calibration).</li>
+  <li><b>Solo one-shot:</b> one generalist designs the whole game in two calls (design + art),
+      with no playtest, critic or balancer.</li>
+  <li><b>Solo + playtest tool:</b> the same solo designer, but allowed to use the same calibration
+      tool as the studio. This is the fair ablation that separates tool use from division of labour.</li>
+</ul>
+<p>Each game is played by 120 headless bots (three policies × 40 seeds) for a total of
+<b>1,080 full-run playtests</b>. Metrics: <b>full-run completion</b> (all three waves before the
+wolf), <b>median total time</b>, <b>per-wave survival</b>, <b>balance error</b> (mean absolute
+distance from the 100/115/130s targets, plus a penalty for missed waves), <b>policy spread</b>,
+<b>upgrade diversity</b>, a <b>blind design score</b> (theme, mechanics, clarity, novelty; 1–5)
+and a deterministic <b>visual score</b> (palette contrast, sprite completeness, UI notes).</p>
+
+<h3>3.2 Results</h3>
+<table>
+  <tr><th>Condition</th><th class="num">Completion</th><th class="num">Median time</th>
+      <th class="num">Balance error</th><th class="num">Design (1–5)</th>
+      <th class="num">Visual (0–1)</th><th class="num">LLM calls</th></tr>
+  <tr><td><b>Studio 448</b></td><td class="num"><b>96%</b></td><td class="num">336s</td>
+      <td class="num"><b>0.03</b></td><td class="num">4.00</td><td class="num"><b>0.91</b></td><td class="num">5.0</td></tr>
+  <tr><td>Solo one-shot</td><td class="num">0%</td><td class="num">495s</td>
+      <td class="num">1.80</td><td class="num">4.00</td><td class="num">0.90</td><td class="num">2.0</td></tr>
+  <tr><td>Solo + playtest tool</td><td class="num">91%</td><td class="num">355s</td>
+      <td class="num">0.12</td><td class="num">4.00</td><td class="num">0.87</td><td class="num">2.0</td></tr>
+</table>
+
+<div class="fig">
+  <img src="fig_results.png">
+  <div class="cap"><b>Figure 4.</b> Completion and blind design score. The playtest loop is the
+  difference between a design document and a game; design scores are statistically indistinguishable.</div>
+</div>
+
+<table>
+  <tr><th>Variant</th><th>Condition</th><th class="num">Completion</th><th class="num">Median</th>
+      <th class="num">Balance</th><th class="num">Design</th><th class="num">Visual</th></tr>
+  <tr><td rowspan="3">Storybook</td><td>Studio</td><td class="num">100%</td><td class="num">334s</td><td class="num">0.04</td><td class="num">4.50</td><td class="num">0.84</td></tr>
+  <tr><td>Solo one-shot</td><td class="num">0%</td><td class="num">495s</td><td class="num">1.77</td><td class="num">4.25</td><td class="num">0.86</td></tr>
+  <tr><td>Solo + tool</td><td class="num">100%</td><td class="num">350s</td><td class="num">0.03</td><td class="num">4.25</td><td class="num">0.84</td></tr>
+  <tr><td rowspan="3">Arcade</td><td>Studio</td><td class="num">95%</td><td class="num">332s</td><td class="num">0.01</td><td class="num">3.25</td><td class="num">0.93</td></tr>
+  <tr><td>Solo one-shot</td><td class="num">0%</td><td class="num">495s</td><td class="num">1.85</td><td class="num">3.75</td><td class="num">0.93</td></tr>
+  <tr><td>Solo + tool</td><td class="num">100%</td><td class="num">354s</td><td class="num">0.02</td><td class="num">3.75</td><td class="num">0.93</td></tr>
+  <tr><td rowspan="3">Diorama</td><td>Studio</td><td class="num">94%</td><td class="num">341s</td><td class="num">0.03</td><td class="num">4.25</td><td class="num">0.97</td></tr>
+  <tr><td>Solo one-shot</td><td class="num">0%</td><td class="num">495s</td><td class="num">1.79</td><td class="num">4.00</td><td class="num">0.92</td></tr>
+  <tr><td>Solo + tool</td><td class="num">73%</td><td class="num">361s</td><td class="num">0.29</td><td class="num">4.00</td><td class="num">0.84</td></tr>
+</table>
+
+<div class="fig">
+  <img src="fig_stage.png">
+  <div class="cap"><b>Figure 5.</b> Per-wave survival. The third (brick) wave is where runs fail;
+  the studio's calibration keeps the diorama build alive while the solo+tool build collapses at 73%.</div>
+</div>
+
+<h3>3.3 What the results mean</h3>
+<p><b>The playtest loop is the main effect.</b> One-shot games — the studio's initial drafts and
+the solo one-shot — completed <b>0%</b> of runs. The wolf deadline is unforgiving: without
+calibration, every economy was too slow. Giving the solo designer the same calibration tool
+raised completion to <b>91%</b>; the full studio raised it to <b>96%</b>. The largest single
+improvement in the project is not a better prompt or a seventh agent; it is the existence of a
+playtester and a balancer with permission to change the numbers.</p>
+
+<p><b>Division of labour adds a smaller robustness edge.</b> Relative to solo+tool, the studio
+completed 5 points more runs (96% vs 91%), had a 4× lower balance error (0.03 vs 0.12), and a
+slightly higher visual score (0.91 vs 0.87), at 2.5× the LLM calls. Blind design scores tie at
+4.00/5. The average hides real variance: the Arcade solo+tool build actually completed 100% of
+runs versus the studio's 95%, while the Diorama studio build completed 94% versus 73% for
+solo+tool. The studio is not uniformly better; it is more <i>reliable across briefs</i>, which is
+what a studio needs when it ships several games.</p>
+
+<p><b>Specialisation buys polish, not novelty.</b> The dedicated Narrative and UI agents did not
+raise the blind design score above a capable solo designer. The visual score improved slightly,
+and the canonical silhouette decision kept the pig, wolf and three houses readable in every
+build. The honest conclusion is that the studio's advantage is process reliability and
+presentation, not a magically better game idea.</p>
+
+<div class="callout">
+<b>Cost-aware conclusion.</b> If you have one brief and a capable model, a solo designer plus a
+playtest tool is the best value: 91% completion for 2 calls. If you are shipping several games
+and cannot afford an unplayable one, the full studio's 96% completion and lower balance error
+are worth the extra calls. This is a cost/robustness trade-off, not a universal win.
+</div>
+
+<h3>3.4 Threats to validity</h3>
+<ul>
+  <li><b>Three briefs.</b> Three art directions are a small sample; per-variant results matter
+      more than the average, and we report both.</li>
+  <li><b>LLM stochasticity.</b> Each game is one sample; the playtest metrics are deterministic
+      given a spec, but the spec itself varies between runs.</li>
+  <li><b>Bots are not humans.</b> Three policies cover greedy, idle and click-heavy play, but
+      they do not capture confusion, delight or churn. A human playtest is the next step.</li>
+  <li><b>Judge bias.</b> The design judge is an LLM, not a panel; scores tie at 4.0 and should
+      not be over-read. The visual score is a deterministic proxy, not an aesthetic verdict.</li>
+  <li><b>Fixed engine.</b> The engine constrains what agents can design; a freeform game engine
+      would allow richer mechanics but would make comparison much harder.</li>
+</ul>
+
+<h2 class="pagebreak">4. Lessons and experience</h2>
+<p><b>1. Tools and process beat persona count.</b> The jump from 0% to 91% came from giving one
+agent a playtest tool. The jump from 91% to 96% came from the full studio. Most of the value is
+in the loop, not the roster. A multi-agent project should be honest about which part is doing the
+work.</p>
+<p><b>2. The balancer is the highest-leverage agent.</b> The Balancer is not glamorous, but it
+turned every draft from an unplayable design document into a game. In a real studio, playtesting
+and balancing are usually the first things cut; here they were the difference between a demo and
+a product.</p>
+<p><b>3. Specialisation buys robustness and polish, not novelty.</b> The Director/Narrative/UI
+split produced consistent art direction and slightly better visual scores, but the blind design
+judge tied the solo designer. That is a useful negative result: adding agents is not a substitute
+for a good idea, and a dedicated UI agent does not automatically beat a capable generalist.</p>
+<p><b>4. Readability is a design constraint.</b> Freeform 8×8 sprites were often too abstract to
+read as a pig, a wolf or a house. We fixed the hero/antagonist/house silhouettes and let the UI
+designer own palette, icons and layout. The lesson generalises: generative art needs a legibility
+contract, not just a prompt.</p>
+<p><b>5. Evaluate the process, not just the output.</b> The one-shot games looked creative in
+text and scored well with a blind judge; they were 0% playable. Without a playtest metric, we
+would have shipped a beautiful design document. The evaluation design — three conditions, a
+tool ablation, per-variant reporting — is what made the result trustworthy.</p>
+<p><b>6. Time pressure is a great design constraint.</b> The wolf deadline made the game short,
+made the evaluation simple, and gave every agent a concrete objective. “Build a house before the
+wolf arrives” is a better brief than “make an incremental game.”</p>
+<p><b>What we would do next.</b> Human playtests with think-aloud protocols; 10+ art directions;
+telemetry from the browser build (time per wave, upgrade pick rate, rage-quits); adaptive
+difficulty; audio and gamepad support; and a richer engine with events and bosses. The studio
+architecture already supports these: the spec is typed, the playtester is a tool, and the
+balancer is independent.</p>
+
+<h2>5. Conclusion</h2>
+<p>Studio 448 answers the brief with a complete system and a measured result. Six agents with
+genuinely different jobs produce a structured, playable three-wave <i>Pig vs Wolf</i> incremental:
+three pigs, three houses, three wolf waves, pixel-art builds for Storybook, Arcade and Papercraft
+Diorama. The full studio cleared 96% of 1,080 bot runs, versus 91% for a solo designer with the
+same playtest tool and 0% for a solo one-shot. The playtest/balance loop is the main driver; the
+multi-agent division of labour adds a smaller robustness and visual edge at 2.5× the LLM cost.
+The project is a positive result for <i>process</i> and a cautionary result for <i>persona count</i>:
+more agents are not automatically better, but a studio that can test its own game is.</p>
+
+<h2>References</h2>
+<ol class="small">
+  <li>CMPSC 448. <i>Multi-Agent AI for Solving Real-World Problems</i>, final project brief, 2026.</li>
+  <li>Park, J. S., et al. “Generative Agents: Interactive Simulacra of Human Behavior.” UIST 2023.</li>
+  <li>Du, Y., et al. “Improving Factuality and Reasoning in Language Models through Multiagent Debate.” ICML 2024.</li>
+  <li>Hong, S., et al. “MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework.” ICLR 2024.</li>
+  <li>DeepSeek. <i>DeepSeek-V4 API documentation</i>, 2026.</li>
+</ol>
+
+<h2>Appendix: reproducibility</h2>
+<pre class="small">cd studio448
+python3 -m studio.eval          # generate 9 games, playtest, judge, write results
+python3 -m studio.figures       # rebuild report figures
+# playable builds: games/&lt;variant&gt;_&lt;condition&gt;.html
+# results: results/eval.md, results/eval.json, results/*_preview.png
+</pre>
+<p class="small">The evaluator uses 120 deterministic bot runs per game, three policies, and a
+blind LLM design judge. The engine is fixed; the agents generate only the content spec. No
+external dataset or network is used at play time.</p>
+
+</body>
+</html>

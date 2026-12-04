@@ -1,0 +1,392 @@
+{
+  "rows": [
+    {
+      "variant": "storybook",
+      "condition": "studio",
+      "title": "Three Little Pigs: Huff & Deadline",
+      "completion": 1.0,
+      "median_time": 333.5,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "stage_medians": {
+        "straw": 100.0,
+        "wood": 113.2,
+        "brick": 129.0
+      },
+      "balance_error": 0.038,
+      "policy_spread": 52.0,
+      "diversity": 0.996,
+      "calls": 5,
+      "initial_completion": 0.0,
+      "initial_median": 450.0,
+      "visual": 0.841,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 5.0,
+      "novelty": 4.0,
+      "commentary": "A tightly themed incremental that turns the fable into a real escalating deadline game, with clear wolf-clock tension and a fresh 'huff on the clock' hook beyond generic clicking.",
+      "design_score": 4.5
+    },
+    {
+      "variant": "storybook",
+      "condition": "solo",
+      "title": "Three Little Pigs: The Wolf's Deadline",
+      "completion": 0.0,
+      "median_time": 495.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "balance_error": 1.773,
+      "policy_spread": 0.0,
+      "diversity": 0.577,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.857,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 5.0,
+      "novelty": 3.0,
+      "commentary": "A charmingly specific fable reskin with clear deadlines and escalating waves, though the underlying generator-clicker loop stays familiar.",
+      "design_score": 4.25
+    },
+    {
+      "variant": "storybook",
+      "condition": "solo_loop",
+      "title": "The Three Little Pigs: Wolf at the Door",
+      "completion": 1.0,
+      "median_time": 350.5,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "stage_medians": {
+        "straw": 105.2,
+        "wood": 117.8,
+        "brick": 134.5
+      },
+      "balance_error": 0.027,
+      "policy_spread": 38.2,
+      "diversity": 0.986,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.837,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 5.0,
+      "novelty": 3.0,
+      "commentary": "A charmingly specific fable reskin with clear deadlines and escalating waves, though the underlying generator-clicker loop stays familiar.",
+      "design_score": 4.25
+    },
+    {
+      "variant": "arcade",
+      "condition": "studio",
+      "title": "STRAW, WOOD, BRICK",
+      "completion": 0.95,
+      "median_time": 332.2,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.95
+      },
+      "stage_medians": {
+        "straw": 101.5,
+        "wood": 111.8,
+        "brick": 120.0
+      },
+      "balance_error": 0.01,
+      "policy_spread": 68.2,
+      "diversity": 0.999,
+      "calls": 5,
+      "initial_completion": 0.0,
+      "initial_median": 480.0,
+      "visual": 0.925,
+      "theme": 4.0,
+      "mechanics": 3.0,
+      "clarity": 3.0,
+      "novelty": 3.0,
+      "commentary": "The fable framing is specific and charming, but the three waves are structurally identical resource-grinders with mismatched intro timers (90/60/30s vs 150/160/170s deadlines) that muddy the wolf-deadline tension.",
+      "design_score": 3.25
+    },
+    {
+      "variant": "arcade",
+      "condition": "solo",
+      "title": "OINKSTORM: Three Little Bosses",
+      "completion": 0.0,
+      "median_time": 495.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "balance_error": 1.85,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.93,
+      "theme": 4.0,
+      "mechanics": 4.0,
+      "clarity": 4.0,
+      "novelty": 3.0,
+      "commentary": "A coherent, well-structured three-wave incremental that maps the fable cleanly onto escalating build-and-bank loops, though the core clicker-plus-generators-plus-upgrades skeleton stays familiar.",
+      "design_score": 3.75
+    },
+    {
+      "variant": "arcade",
+      "condition": "solo_loop",
+      "title": "OINKSTORM: Three Little Bosses",
+      "completion": 1.0,
+      "median_time": 353.5,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "stage_medians": {
+        "straw": 102.5,
+        "wood": 118.2,
+        "brick": 137.5
+      },
+      "balance_error": 0.024,
+      "policy_spread": 55.8,
+      "diversity": 0.999,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.934,
+      "theme": 4.0,
+      "mechanics": 4.0,
+      "clarity": 4.0,
+      "novelty": 3.0,
+      "commentary": "A coherent, well-structured three-wave incremental that maps the fable cleanly onto escalating build-and-bank loops, though the core clicker-plus-generators-plus-upgrades skeleton stays familiar.",
+      "design_score": 3.75
+    },
+    {
+      "variant": "diorama",
+      "condition": "studio",
+      "title": "Three Little Houses",
+      "completion": 0.942,
+      "median_time": 340.8,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.942
+      },
+      "stage_medians": {
+        "straw": 103.5,
+        "wood": 114.5,
+        "brick": 122.0
+      },
+      "balance_error": 0.031,
+      "policy_spread": 73.0,
+      "diversity": 0.997,
+      "calls": 5,
+      "initial_completion": 0.0,
+      "initial_median": 480.0,
+      "visual": 0.973,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 4.0,
+      "novelty": 4.0,
+      "commentary": "A tightly themed three-wave incremental where the wolf deadline gives real tension to each pig's build, though the generator/upgrade loop stays fairly conventional.",
+      "design_score": 4.25
+    },
+    {
+      "variant": "diorama",
+      "condition": "solo",
+      "title": "Three Little Houses",
+      "completion": 0.0,
+      "median_time": 495.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "balance_error": 1.79,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.918,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 4.0,
+      "novelty": 3.0,
+      "commentary": "A charmingly specific papercraft fable with escalating three-wave structure and clear wolf deadlines, though the underlying generator/upgrade loop stays close to genre convention.",
+      "design_score": 4.0
+    },
+    {
+      "variant": "diorama",
+      "condition": "solo_loop",
+      "title": "Three Little Houses",
+      "completion": 0.733,
+      "median_time": 360.8,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.733
+      },
+      "stage_medians": {
+        "straw": 96.5,
+        "wood": 115.5,
+        "brick": 129.0
+      },
+      "balance_error": 0.293,
+      "policy_spread": 97.2,
+      "diversity": 0.94,
+      "calls": 2,
+      "initial_completion": 0.0,
+      "initial_median": 495.0,
+      "visual": 0.836,
+      "theme": 5.0,
+      "mechanics": 4.0,
+      "clarity": 4.0,
+      "novelty": 3.0,
+      "commentary": "A charmingly specific papercraft fable with escalating three-wave structure and clear wolf deadlines, though the underlying generator/upgrade loop stays close to genre convention.",
+      "design_score": 4.0
+    }
+  ],
+  "aggregate": {
+    "studio": {
+      "completion": {
+        "mean": 0.964,
+        "std": 0.031
+      },
+      "median_time": {
+        "mean": 335.5,
+        "std": 4.636
+      },
+      "balance_error": {
+        "mean": 0.026,
+        "std": 0.015
+      },
+      "design_score": {
+        "mean": 4.0,
+        "std": 0.661
+      },
+      "visual": {
+        "mean": 0.913,
+        "std": 0.067
+      },
+      "calls": {
+        "mean": 5,
+        "std": 0.0
+      },
+      "initial_completion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "initial_median": {
+        "mean": 470.0,
+        "std": 17.321
+      },
+      "policy_spread": {
+        "mean": 64.4,
+        "std": 11.004
+      }
+    },
+    "solo": {
+      "completion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "median_time": {
+        "mean": 495.0,
+        "std": 0.0
+      },
+      "balance_error": {
+        "mean": 1.804,
+        "std": 0.04
+      },
+      "design_score": {
+        "mean": 4.0,
+        "std": 0.25
+      },
+      "visual": {
+        "mean": 0.902,
+        "std": 0.039
+      },
+      "calls": {
+        "mean": 2,
+        "std": 0.0
+      },
+      "initial_completion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "initial_median": {
+        "mean": 495.0,
+        "std": 0.0
+      },
+      "policy_spread": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "solo_loop": {
+      "completion": {
+        "mean": 0.911,
+        "std": 0.154
+      },
+      "median_time": {
+        "mean": 354.933,
+        "std": 5.297
+      },
+      "balance_error": {
+        "mean": 0.115,
+        "std": 0.154
+      },
+      "design_score": {
+        "mean": 4.0,
+        "std": 0.25
+      },
+      "visual": {
+        "mean": 0.869,
+        "std": 0.056
+      },
+      "calls": {
+        "mean": 2,
+        "std": 0.0
+      },
+      "initial_completion": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "initial_median": {
+        "mean": 495.0,
+        "std": 0.0
+      },
+      "policy_spread": {
+        "mean": 63.733,
+        "std": 30.289
+      }
+    }
+  },
+  "llm_calls": 33,
+  "llm_errors": 0
+}

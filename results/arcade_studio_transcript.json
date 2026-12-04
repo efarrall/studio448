@@ -1,0 +1,444 @@
+[
+  {
+    "agent": "Director",
+    "output": {
+      "title": "STRAW, WOOD, BRICK",
+      "tagline": "Build fast. The wolf is on a timer.",
+      "narrative": "Three pigs, three waves, one hungry deadline. Each house buys the next breath: straw to wood to brick, each upgrade a race against a wolf who only gets closer. Clear all three before the knock, and maybe the fable gets a different ending.",
+      "antagonist_name": "THE KNOCK",
+      "palette_hint": [
+        "#0E0E12",
+        "#FF2E88",
+        "#00E5FF"
+      ]
+    },
+    "summary": "Set the art direction and the fable."
+  },
+  {
+    "agent": "Mechanics",
+    "output": {
+      "stages": [
+        {
+          "pig_name": "Pip",
+          "house_name": "Straw Hut",
+          "resource_name": "Straw",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "generators": [
+            {
+              "name": "Straw Pile",
+              "desc": "A loose heap of straw. Gathers straw slowly.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Straw Bundle",
+              "desc": "Tied straw bundles. Better yield.",
+              "base_cost": 120,
+              "growth": 1.15,
+              "production": 4.0
+            },
+            {
+              "name": "Straw Stack",
+              "desc": "A towering stack of straw. High output.",
+              "base_cost": 800,
+              "growth": 1.16,
+              "production": 20.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Sharpened Sticks",
+              "desc": "Doubles straw gathering speed.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Straw Multiplier",
+              "desc": "All straw generators produce 50% more.",
+              "cost": 500,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Sticks tied! The wolf is 50 meters out."
+            },
+            {
+              "at": 0.95,
+              "text": "Roof thatched! The wolf is 20 meters out."
+            }
+          ],
+          "intro": "Pip's Straw Hut: 90 seconds of panic. The wolf is already at the door. Build fast, or become a pig in a blanket.",
+          "win_text": "Straw stands! Pip squeals, 'I'm not bacon yet!' The wolf retreats, but he's already sniffing the wood."
+        },
+        {
+          "pig_name": "Brick",
+          "house_name": "Wood Cabin",
+          "resource_name": "Wood",
+          "goal": 7500,
+          "click_power": 1.5,
+          "time_limit": 160,
+          "target_time": 110,
+          "generators": [
+            {
+              "name": "Wood Pile",
+              "desc": "A pile of logs. Steady wood supply.",
+              "base_cost": 50,
+              "growth": 1.14,
+              "production": 2.0
+            },
+            {
+              "name": "Wood Cutter",
+              "desc": "Automated saw. Chops wood faster.",
+              "base_cost": 400,
+              "growth": 1.15,
+              "production": 12.0
+            },
+            {
+              "name": "Lumber Mill",
+              "desc": "Processes logs into planks. High production.",
+              "base_cost": 2500,
+              "growth": 1.16,
+              "production": 60.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Iron Axe",
+              "desc": "Doubles click power.",
+              "cost": 300,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Wood Multiplier",
+              "desc": "All wood generators produce 50% more.",
+              "cost": 1500,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Frame up! The wolf is 40 meters out."
+            },
+            {
+              "at": 0.95,
+              "text": "Walls paneled! The wolf is 25 meters out."
+            }
+          ],
+          "intro": "Brick's Wood Cabin: 60 seconds. The wolf is at the gate. Nail fast, or you're kindling.",
+          "win_text": "Wood holds! Brick grins, 'Not by the hair of my chinny-chin-chin!' The wolf limps off, but brick is next."
+        },
+        {
+          "pig_name": "Bacon",
+          "house_name": "Brick Fortress",
+          "resource_name": "Brick",
+          "goal": 16000,
+          "click_power": 2.0,
+          "time_limit": 170,
+          "target_time": 120,
+          "generators": [
+            {
+              "name": "Brick Mold",
+              "desc": "Forms basic bricks. Slow but steady.",
+              "base_cost": 200,
+              "growth": 1.14,
+              "production": 8.0
+            },
+            {
+              "name": "Brick Kiln",
+              "desc": "Fires bricks at high temperature. Faster production.",
+              "base_cost": 1500,
+              "growth": 1.15,
+              "production": 40.0
+            },
+            {
+              "name": "Brick Factory",
+              "desc": "Mass-produces bricks. Massive output.",
+              "base_cost": 10000,
+              "growth": 1.16,
+              "production": 200.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Steel Trowel",
+              "desc": "Doubles click power.",
+              "cost": 800,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Brick Multiplier",
+              "desc": "All brick generators produce 50% more.",
+              "cost": 4000,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Foundation laid! The wolf is 30 meters out."
+            },
+            {
+              "at": 0.95,
+              "text": "Walls up! The wolf is 15 meters out."
+            }
+          ],
+          "intro": "Bacon's Brick Fortress: 30 seconds. The wolf is at the door. Mortar fast, or you're ham.",
+          "win_text": "Brick holds! Bacon roars, 'I'm the boss now!' The wolf flees, tail between his legs."
+        }
+      ]
+    },
+    "summary": "Designed three waves and their economies."
+  },
+  {
+    "agent": "Narrative",
+    "output": {
+      "stage_flavor": {
+        "straw": {
+          "intro": "Pip's Straw Hut: 90 seconds of panic. The wolf is already at the door. Build fast, or become a pig in a blanket.",
+          "win_text": "Straw stands! Pip squeals, 'I'm not bacon yet!' The wolf retreats, but he's already sniffing the wood.",
+          "milestones": [
+            "Sticks tied! The wolf is 50 meters out.",
+            "Roof thatched! The wolf is 20 meters out.",
+            "Door barred! The wolf is at the gate."
+          ]
+        },
+        "wood": {
+          "intro": "Brick's Wood Cabin: 60 seconds. The wolf is at the gate. Nail fast, or you're kindling.",
+          "win_text": "Wood holds! Brick grins, 'Not by the hair of my chinny-chin-chin!' The wolf limps off, but brick is next.",
+          "milestones": [
+            "Frame up! The wolf is 40 meters out.",
+            "Walls paneled! The wolf is 25 meters out.",
+            "Roof shingled! The wolf is at the gate."
+          ]
+        },
+        "brick": {
+          "intro": "Bacon's Brick Fortress: 30 seconds. The wolf is at the door. Mortar fast, or you're ham.",
+          "win_text": "Brick holds! Bacon roars, 'I'm the boss now!' The wolf flees, tail between his legs.",
+          "milestones": [
+            "Foundation laid! The wolf is 30 meters out.",
+            "Walls up! The wolf is 15 meters out.",
+            "Mortar set! The wolf is at the door."
+          ]
+        }
+      },
+      "final_win_text": "The wolf retreats! Three pigs, three houses, one different ending. The fable is rewritten: no huffing, no puffing, just victory."
+    },
+    "summary": "Wrote the three wave beats."
+  },
+  {
+    "agent": "UI Designer",
+    "output": {
+      "palette": [
+        "#0E0E12",
+        "#1A2230",
+        "#FF2E88",
+        "#00E5FF",
+        "#FFE36A",
+        "#E8F0FF"
+      ],
+      "ui_notes": "Chunky 2px panel borders in cyan with hot-pink inner glow; HUD bars sit top-left with scanline overlay and light-ink numerals. Sprites read at 3x scale with a 1px dark drop shadow.",
+      "sprites": {
+        "pig": [
+          "00000000",
+          "02200220",
+          "05555550",
+          "05555550",
+          "02555250",
+          "00555500",
+          "00200200",
+          "00200200"
+        ],
+        "wolf": [
+          "00000000",
+          "04400440",
+          "04444440",
+          "04555440",
+          "04444440",
+          "00444400",
+          "04000400",
+          "40000004"
+        ],
+        "house_straw": [
+          "00000000",
+          "00055000",
+          "00555500",
+          "05555550",
+          "05555550",
+          "04444440",
+          "04444440",
+          "04444440"
+        ],
+        "house_wood": [
+          "00000000",
+          "00055000",
+          "00533500",
+          "05355350",
+          "05555550",
+          "03333330",
+          "03333330",
+          "03333330"
+        ],
+        "house_brick": [
+          "00000000",
+          "00055000",
+          "00555500",
+          "05555550",
+          "02222220",
+          "02222220",
+          "02222220",
+          "02222220"
+        ],
+        "res_straw": [
+          "00000000",
+          "00005000",
+          "00055000",
+          "00555000",
+          "05555000",
+          "05550000",
+          "00500000",
+          "00000000"
+        ],
+        "res_wood": [
+          "00000000",
+          "00330000",
+          "00333000",
+          "00033300",
+          "00033300",
+          "00003330",
+          "00000300",
+          "00000000"
+        ],
+        "res_brick": [
+          "00000000",
+          "00000000",
+          "02222000",
+          "02222000",
+          "00000000",
+          "00222220",
+          "00222220",
+          "00000000"
+        ],
+        "gen_a": [
+          "00000000",
+          "00050000",
+          "00555000",
+          "00050000",
+          "00555000",
+          "05555500",
+          "00555000",
+          "00050000"
+        ],
+        "gen_b": [
+          "00000000",
+          "00055000",
+          "00555500",
+          "05522550",
+          "05522550",
+          "00555500",
+          "00055000",
+          "00000000"
+        ],
+        "gen_c": [
+          "00000000",
+          "00055000",
+          "00555500",
+          "05555550",
+          "05522550",
+          "05522550",
+          "05555550",
+          "00000000"
+        ]
+      }
+    },
+    "summary": "Chose the palette and drew eleven sprites."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 60,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 480.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 160.0,
+        "brick": 170.0
+      },
+      "p25": 480.0,
+      "p75": 480.0,
+      "balance_error": 1.807,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "avg_purchases": 25.0,
+      "policy_medians": {
+        "greedy": 480.0,
+        "generator": 480.0,
+        "clicker": 480.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Balancer",
+    "output": {
+      "commentary": "All three waves fail survival (0% completion, 0% stage survival), with straw as the first and hardest wall \u2014 its 150s median already exceeds the 100s target and no bot finishes any stage. The reported 'reasonably even' pacing masks a systemic under-production problem, but straw is the priority since nothing progresses past it.",
+      "priority_wave": "straw"
+    },
+    "summary": "All three waves fail survival (0% completion, 0% stage survival), with straw as the first and hardest wall \u2014 its 150s median already exceeds the 100s target and no bot finishes any stage. The reported 'reasonably even' pacing masks a systemic under-production problem, but straw is the priority since nothing progresses past it."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 90,
+      "completion": 0.978,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.978
+      },
+      "median_time": 332.2,
+      "stage_medians": {
+        "straw": 101.2,
+        "wood": 112.0,
+        "brick": 120.2
+      },
+      "p25": 314.5,
+      "p75": 360.6,
+      "balance_error": 0.011,
+      "policy_spread": 65.5,
+      "diversity": 0.999,
+      "avg_purchases": 174.0,
+      "policy_medians": {
+        "greedy": 332.2,
+        "generator": 376.5,
+        "clicker": 311.0
+      },
+      "feedback": "The three-wave pace is close to target. Wave pacing is reasonably even."
+    },
+    "summary": "The three-wave pace is close to target. Wave pacing is reasonably even."
+  }
+]

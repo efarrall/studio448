@@ -1,0 +1,441 @@
+[
+  {
+    "agent": "Director",
+    "output": {
+      "title": "Three Little Pigs: Huff & Deadline",
+      "tagline": "Build fast. The wolf's huff is on the clock.",
+      "narrative": "The wolf has posted a notice: he huffs at sundown, and he's never been late. Three pigs, three building materials, three tightening economies \u2014 straw buys speed, wood buys room, brick buys forever. Beat the deadline or become a cautionary tale told to warm little snouts.",
+      "antagonist_name": "The Wolf of the Last Minute",
+      "palette_hint": [
+        "#D97A2B",
+        "#5C7148",
+        "#3B2F2A"
+      ]
+    },
+    "summary": "Set the art direction and the fable."
+  },
+  {
+    "agent": "Mechanics",
+    "output": {
+      "stages": [
+        {
+          "pig_name": "Pip the Hasty",
+          "house_name": "Straw Shanty",
+          "resource_name": "Handfuls of Straw",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 120,
+          "target_time": 95,
+          "generators": [
+            {
+              "name": "Straw Bundler",
+              "desc": "Pip twists loose straw into tidy, sellable bundles.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Twine Spinner",
+              "desc": "Spins yard twine that holds the whole shanty together.",
+              "base_cost": 95,
+              "growth": 1.15,
+              "production": 4.0
+            },
+            {
+              "name": "Thatch Weaver",
+              "desc": "Weaves golden thatch the neighbors will envy.",
+              "base_cost": 620,
+              "growth": 1.16,
+              "production": 22.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Faster Fingers",
+              "desc": "Pip's paws blur. Every click gathers double straw.",
+              "cost": 110,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Bundle Bonanza",
+              "desc": "Straw Bundlers work twice as fast for the same straw.",
+              "cost": 420,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Half the shanty's up. The wolf checks his watch. Pip checks his nerves."
+            },
+            {
+              "at": 0.95,
+              "text": "Sundown in minutes. Pip ties the last straw \u2014 and prays the wolf has allergies."
+            }
+          ],
+          "intro": "Pip the Hasty has a fistful of straw and a sundown problem. Straw buys speed and nothing else \u2014 so build loud, build quick, and don't sneeze.",
+          "win_text": "Pip's Straw Shanty stands! The wolf huffs, puffs, and gets a mouthful of chaff. Hasty, but not last-y."
+        },
+        {
+          "pig_name": "Bram the Builder",
+          "house_name": "Timber Lodge",
+          "resource_name": "Planks of Wood",
+          "goal": 7500,
+          "click_power": 1.4,
+          "time_limit": 150,
+          "target_time": 110,
+          "generators": [
+            {
+              "name": "Sawpit Crew",
+              "desc": "Two pigs and a rusty saw turn logs into planks.",
+              "base_cost": 40,
+              "growth": 1.14,
+              "production": 2.5
+            },
+            {
+              "name": "Nail Forge",
+              "desc": "Hammers out nails by the barrelful, clink by clink.",
+              "base_cost": 320,
+              "growth": 1.15,
+              "production": 14.0
+            },
+            {
+              "name": "Joist Rigger",
+              "desc": "Rigs sturdy joists that hold the lodge's ribs together.",
+              "base_cost": 2100,
+              "growth": 1.16,
+              "production": 62.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Sharpened Axe",
+              "desc": "Bram's axe bites deeper. Each click yields more wood.",
+              "cost": 260,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Sawpit Rhythm",
+              "desc": "The crew finds a groove. Sawpit output doubles.",
+              "cost": 1400,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Frame's up, roof's half on. The wolf circles closer, sniffing for a gap."
+            },
+            {
+              "at": 0.95,
+              "text": "One plank left and the wolf's shadow on the porch. Bram doesn't look up."
+            }
+          ],
+          "intro": "Bram the Builder has timber, a level, and opinions. Wood buys room and time \u2014 but the wolf's deadline tightened while you weren't looking.",
+          "win_text": "Timber Lodge holds! The wolf's huff rattles the rafters, then his schedule. Bram measures twice, gloats once."
+        },
+        {
+          "pig_name": "Brick the Steadfast",
+          "house_name": "Brick Keep",
+          "resource_name": "Fired Bricks",
+          "goal": 16000,
+          "click_power": 2.0,
+          "time_limit": 180,
+          "target_time": 125,
+          "generators": [
+            {
+              "name": "Clay Pit",
+              "desc": "Digs rich clay from the bank, one muddy hoof at a time.",
+              "base_cost": 150,
+              "growth": 1.14,
+              "production": 9.0
+            },
+            {
+              "name": "Kiln Crew",
+              "desc": "Tends the roaring kiln, firing bricks ember-orange.",
+              "base_cost": 1200,
+              "growth": 1.15,
+              "production": 48.0
+            },
+            {
+              "name": "Mortar Mixer",
+              "desc": "Churns mortar that binds brick to brick forever.",
+              "base_cost": 3000,
+              "growth": 1.16,
+              "production": 80.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Master Mason",
+              "desc": "Brick's practiced hand sets each click worth far more.",
+              "cost": 900,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.5
+            },
+            {
+              "name": "Kiln Bellows",
+              "desc": "Bellows stoke the kiln hotter. Clay Pit output doubles.",
+              "cost": 5000,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 3.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Walls waist-high. The wolf's huff tests the mortar; the mortar wins, politely."
+            },
+            {
+              "at": 0.95,
+              "text": "Last brick, last minute. The wolf inhales. Brick doesn't blink. Neither do you."
+            }
+          ],
+          "intro": "Brick the Steadfast laid the first course before sunrise. Brick buys forever \u2014 but forever is expensive, and the wolf is already at the gate.",
+          "win_text": "Brick Keep stands eternal! The wolf huffs, puffs, blows out his own lungs, and leaves a strongly worded notice."
+        }
+      ]
+    },
+    "summary": "Designed three waves and their economies."
+  },
+  {
+    "agent": "Narrative",
+    "output": {
+      "stage_flavor": {
+        "straw": {
+          "intro": "Pip the Hasty has a fistful of straw and a sundown problem. Straw buys speed and nothing else \u2014 so build loud, build quick, and don't sneeze.",
+          "win_text": "Pip's Straw Shanty stands! The wolf huffs, puffs, and gets a mouthful of chaff. Hasty, but not last-y.",
+          "milestones": [
+            "Half the shanty's up. The wolf checks his watch. Pip checks his nerves.",
+            "Sundown in minutes. Pip ties the last straw \u2014 and prays the wolf has allergies."
+          ]
+        },
+        "wood": {
+          "intro": "Bram the Builder has timber, a level, and opinions. Wood buys room and time \u2014 but the wolf's deadline tightened while you weren't looking.",
+          "win_text": "Timber Lodge holds! The wolf's huff rattles the rafters, then his schedule. Bram measures twice, gloats once.",
+          "milestones": [
+            "Frame's up, roof's half on. The wolf circles closer, sniffing for a gap.",
+            "One plank left and the wolf's shadow on the porch. Bram doesn't look up."
+          ]
+        },
+        "brick": {
+          "intro": "Brick the Steadfast laid the first course before sunrise. Brick buys forever \u2014 but forever is expensive, and the wolf is already at the gate.",
+          "win_text": "Brick Keep stands eternal! The wolf huffs, puffs, blows out his own lungs, and leaves a strongly worded notice.",
+          "milestones": [
+            "Walls waist-high. The wolf's huff tests the mortar; the mortar wins, politely.",
+            "Last brick, last minute. The wolf inhales. Brick doesn't blink. Neither do you."
+          ]
+        }
+      },
+      "final_win_text": "Three houses, three deadlines, zero cautionary tales. The wolf files an extension and the pigs throw a roof-raising. Build fast, little snouts \u2014 but build together."
+    },
+    "summary": "Wrote the three wave beats."
+  },
+  {
+    "agent": "UI Designer",
+    "output": {
+      "palette": [
+        "#2B211B",
+        "#E8D9B5",
+        "#D97A2B",
+        "#5C7148",
+        "#3B2F2A",
+        "#F6EEDC"
+      ],
+      "ui_notes": "Parchment panels with charcoal ink borders and ember-orange glow on active deadlines; moss green marks progress, danger red-brown marks the wolf's clock. Sprites sit on 8x8 tiles with light ink highlights and a soft accent rim.",
+      "sprites": {
+        "pig": [
+          "00000000",
+          "00222000",
+          "02555200",
+          "02555200",
+          "00222200",
+          "00333000",
+          "02333200",
+          "00333000"
+        ],
+        "wolf": [
+          "00000000",
+          "04444400",
+          "04555540",
+          "04555540",
+          "04444440",
+          "00444400",
+          "04404400",
+          "04000400"
+        ],
+        "house_straw": [
+          "00000000",
+          "00222200",
+          "02222220",
+          "02525220",
+          "02222220",
+          "02525220",
+          "02525220",
+          "00000000"
+        ],
+        "house_wood": [
+          "00000000",
+          "00333300",
+          "03333330",
+          "03222330",
+          "03333330",
+          "03222330",
+          "03333330",
+          "00000000"
+        ],
+        "house_brick": [
+          "00000000",
+          "04444400",
+          "04454440",
+          "04555540",
+          "04555540",
+          "04454440",
+          "04444440",
+          "00000000"
+        ],
+        "res_straw": [
+          "00000000",
+          "00222000",
+          "02222200",
+          "02222220",
+          "00222200",
+          "00022000",
+          "00000000",
+          "00000000"
+        ],
+        "res_wood": [
+          "00000000",
+          "00333000",
+          "00333000",
+          "03333300",
+          "00333000",
+          "00333000",
+          "00000000",
+          "00000000"
+        ],
+        "res_brick": [
+          "00000000",
+          "00444000",
+          "04444400",
+          "04545400",
+          "04444400",
+          "04545400",
+          "00444000",
+          "00000000"
+        ],
+        "gen_a": [
+          "00000000",
+          "00022000",
+          "00222200",
+          "02255220",
+          "00222200",
+          "00222200",
+          "00022000",
+          "00000000"
+        ],
+        "gen_b": [
+          "00000000",
+          "00333300",
+          "03322330",
+          "03255230",
+          "03255230",
+          "03322330",
+          "00333300",
+          "00000000"
+        ],
+        "gen_c": [
+          "00000000",
+          "00022000",
+          "00222200",
+          "02255220",
+          "02525220",
+          "02255220",
+          "00222200",
+          "00022000"
+        ]
+      }
+    },
+    "summary": "Chose the palette and drew eleven sprites."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 60,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 450.0,
+      "stage_medians": {
+        "straw": 120.0,
+        "wood": 150.0,
+        "brick": 180.0
+      },
+      "p25": 450.0,
+      "p75": 450.0,
+      "balance_error": 1.706,
+      "policy_spread": 0.0,
+      "diversity": 0.523,
+      "avg_purchases": 21.9,
+      "policy_medians": {
+        "greedy": 450.0,
+        "generator": 450.0,
+        "clicker": 450.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Balancer",
+    "output": {
+      "commentary": "All three waves fail outright (0% survival, 0% completion), with straw hitting its 120s deadline exactly and the wolf winning too often, so the wall is the straw wave despite the report calling pacing even.",
+      "priority_wave": "straw"
+    },
+    "summary": "All three waves fail outright (0% survival, 0% completion), with straw hitting its 120s deadline exactly and the wolf winning too often, so the wall is the straw wave despite the report calling pacing even."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 90,
+      "completion": 1.0,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "median_time": 336.0,
+      "stage_medians": {
+        "straw": 99.0,
+        "wood": 114.5,
+        "brick": 129.0
+      },
+      "p25": 315.2,
+      "p75": 359.0,
+      "balance_error": 0.038,
+      "policy_spread": 54.2,
+      "diversity": 0.996,
+      "avg_purchases": 193.7,
+      "policy_medians": {
+        "greedy": 336.0,
+        "generator": 366.5,
+        "clicker": 312.2
+      },
+      "feedback": "The three-wave pace is close to target. Wave pacing is reasonably even."
+    },
+    "summary": "The three-wave pace is close to target. Wave pacing is reasonably even."
+  }
+]

@@ -1,0 +1,383 @@
+[
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "title": "Three Little Houses",
+      "tagline": "Build fast. Build smart. Build before the wolf arrives.",
+      "narrative": "In a dusty paper diorama, three pig brothers race to raise homes before the Big Bad Wolf's deadline. Each house is a fragile prop standing between the pigs and the huffing dark. Only if all three stand can the story be rewritten.",
+      "antagonist_name": "The Big Bad Wolf",
+      "stages": [
+        {
+          "pig_name": "Pipkin",
+          "house_name": "Straw Cottage",
+          "resource_name": "Straw Tufts",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "intro": "Pipkin stacks loose straw in the pale light. The wolf's shadow already paces the diorama's edge.",
+          "win_text": "The straw holds! Pipkin's cottage stands, and the wolf slinks off, baffled.",
+          "generators": [
+            {
+              "name": "Straw Bundle",
+              "desc": "A tied sheaf of dry straw, quick to gather.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Thatch Frame",
+              "desc": "A leaning frame where straw is woven tight.",
+              "base_cost": 95,
+              "growth": 1.15,
+              "production": 3.2
+            },
+            {
+              "name": "Wind Winch",
+              "desc": "A paper crank that stacks straw faster.",
+              "base_cost": 620,
+              "growth": 1.16,
+              "production": 16.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Sharpened Poke",
+              "desc": "Pipkin's finger flicks straw into place twice as fast.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Taut Thatch",
+              "desc": "Bundles bind tighter, yielding more per harvest.",
+              "cost": 540,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway there\u2014the wolf sniffs at the straw door."
+            },
+            {
+              "at": 0.95,
+              "text": "One last knot! The cottage trembles but holds."
+            }
+          ]
+        },
+        {
+          "pig_name": "Bramble",
+          "house_name": "Timber Lodge",
+          "resource_name": "Pine Planks",
+          "goal": 7500,
+          "click_power": 1.0,
+          "time_limit": 165,
+          "target_time": 110,
+          "intro": "Bramble hauls sap-sticky planks under a sage sky. The wolf circles, counting the minutes.",
+          "win_text": "The lodge stands firm! Bramble's woodwork sings, and the wolf's breath fogs the paper glass.",
+          "generators": [
+            {
+              "name": "Plank Rack",
+              "desc": "A rack where pine is split and stacked to dry.",
+              "base_cost": 60,
+              "growth": 1.15,
+              "production": 1.8
+            },
+            {
+              "name": "Sawpit Crew",
+              "desc": "Two pigs pull a paper saw through timber.",
+              "base_cost": 480,
+              "growth": 1.16,
+              "production": 9.0
+            },
+            {
+              "name": "Steam Joiner",
+              "desc": "A tiny boiler presses joints tight and true.",
+              "base_cost": 3100,
+              "growth": 1.18,
+              "production": 42.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Mallet Tap",
+              "desc": "Bramble drives pegs home with a practiced thwack.",
+              "cost": 340,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.2
+            },
+            {
+              "name": "Seasoned Pines",
+              "desc": "Dried timber resists splitting and yields more.",
+              "cost": 1800,
+              "kind": "generator",
+              "target": "g2",
+              "multiplier": 2.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Half the lodge framed\u2014the wolf paws at the door."
+            },
+            {
+              "at": 0.95,
+              "text": "The last beam locks. Bramble grins through the dust."
+            }
+          ]
+        },
+        {
+          "pig_name": "Cobb",
+          "house_name": "Brick Keep",
+          "resource_name": "Clay Bricks",
+          "goal": 16000,
+          "click_power": 1.0,
+          "time_limit": 180,
+          "target_time": 135,
+          "intro": "Cobb lays terracotta bricks in patient rows. The wolf's huff is coming, and the mortar is still wet.",
+          "win_text": "The brick keep endures! Cobb's careful work outlasts the storm, and the wolf retreats into the diorama dark.",
+          "generators": [
+            {
+              "name": "Clay Pit",
+              "desc": "A dug pit where wet clay is kneaded by hoof.",
+              "base_cost": 220,
+              "growth": 1.16,
+              "production": 6.5
+            },
+            {
+              "name": "Brick Kiln",
+              "desc": "A paper furnace that fires rows of hard brick.",
+              "base_cost": 1600,
+              "growth": 1.18,
+              "production": 30.0
+            },
+            {
+              "name": "Mortar Mill",
+              "desc": "A grinding wheel churns lime and sand smooth.",
+              "base_cost": 9000,
+              "growth": 1.2,
+              "production": 120.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Level Strike",
+              "desc": "Cobb taps each brick true with a wooden level.",
+              "cost": 1100,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.5
+            },
+            {
+              "name": "Reinforced Coursing",
+              "desc": "Staggered rows lock tighter, doubling kiln output.",
+              "cost": 4200,
+              "kind": "generator",
+              "target": "g2",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Half the keep rises\u2014the wolf's huff rattles the windows."
+            },
+            {
+              "at": 0.95,
+              "text": "The final brick set. Cobb stands, and the wolf huffs in vain."
+            }
+          ]
+        }
+      ],
+      "palette": [
+        "#2b2f3a",
+        "#e8dfc8",
+        "#c96f4a",
+        "#8fa68e",
+        "#5a3a3a",
+        "#f4efe2"
+      ],
+      "sprites": {
+        "pig": [
+          "..5555..",
+          ".555555.",
+          "55.55.55",
+          "55555555",
+          "55.55.55",
+          ".555555.",
+          "..5..5..",
+          ".5....5."
+        ],
+        "wolf": [
+          "4......4",
+          "44....44",
+          "44444444",
+          "44.44.44",
+          "44444444",
+          "4.4444.4",
+          ".444444.",
+          "4.4..4.4"
+        ],
+        "house_straw": [
+          "...22...",
+          "..2222..",
+          "..2222..",
+          ".222222.",
+          "22222222",
+          "2.2..2.2",
+          "2.2..2.2",
+          "22222222"
+        ],
+        "house_wood": [
+          "...33...",
+          "..3333..",
+          "..3333..",
+          ".333333.",
+          "33333333",
+          "3.3..3.3",
+          "3.3..3.3",
+          "33333333"
+        ],
+        "house_brick": [
+          "...11...",
+          "..1111..",
+          "..1111..",
+          ".111111.",
+          "11111111",
+          "1.1..1.1",
+          "1.1..1.1",
+          "11111111"
+        ],
+        "res_straw": [
+          "........",
+          "...22...",
+          "..2222..",
+          ".222222.",
+          "..2222..",
+          "...22...",
+          "........",
+          "........"
+        ],
+        "res_wood": [
+          "........",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "........",
+          "........"
+        ],
+        "res_brick": [
+          "........",
+          ".111111.",
+          "11111111",
+          "11111111",
+          "11111111",
+          "11111111",
+          ".111111.",
+          "........"
+        ],
+        "gen_a": [
+          "........",
+          "..5555..",
+          ".5....5.",
+          "5..55..5",
+          "5..55..5",
+          ".5....5.",
+          "..5555..",
+          "........"
+        ],
+        "gen_b": [
+          "........",
+          "...55...",
+          "..5555..",
+          ".555555.",
+          "55555555",
+          ".555555.",
+          "..5555..",
+          "...55..."
+        ],
+        "gen_c": [
+          "........",
+          ".5....5.",
+          "5.5555.5",
+          "5.5555.5",
+          "5.5555.5",
+          "5.5555.5",
+          ".5....5.",
+          "........"
+        ]
+      },
+      "ui_notes": "Papercraft diorama UI: dusty charcoal-blue backdrop with cream cut-paper cards and soft drop shadows. Terracotta accent for active buttons and wave deadlines; sage secondary for resource meters and build progress; deep wolf-brown reserved for threats, timers, and the wolf sprite. Ink cream for text and icons. Use 1px offset shadows on panels, torn-edge dividers, and slight rotation on cards for handmade feel."
+    },
+    "summary": "Designed all three waves and the art in one pass."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 120,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 495.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "p25": 495.0,
+      "p75": 495.0,
+      "balance_error": 1.794,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "avg_purchases": 26.7,
+      "policy_medians": {
+        "greedy": 495.0,
+        "generator": 495.0,
+        "clicker": 495.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "runs": 120,
+      "completion": 0.733,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.733
+      },
+      "median_time": 360.8,
+      "stage_medians": {
+        "straw": 96.5,
+        "wood": 115.5,
+        "brick": 129.0
+      },
+      "p25": 320.8,
+      "p75": 395.5,
+      "balance_error": 0.293,
+      "policy_spread": 97.2,
+      "diversity": 0.94,
+      "avg_purchases": 151.9,
+      "policy_medians": {
+        "greedy": 360.8,
+        "generator": 410.2,
+        "clicker": 313.0
+      },
+      "feedback": "The wolf wins too often; the brick wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "Used the playtest tool alone and calibrated each wave."
+  }
+]

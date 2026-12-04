@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Little Houses</title>
+<style>
+:root {
+  --bg: #2b2f3a; --panel: #e8dfc8; --accent: #c96f4a;
+  --accent2: #8fa68e; --danger: #5a3a3a; --ink: #1a1410;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background: var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: "Courier New", ui-monospace, monospace;
+  letter-spacing: .3px;
+}
+.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 18px 18px 40px; }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+h1 { margin:0; font-size: 30px; text-transform:uppercase; letter-spacing:1px; color:var(--accent); text-shadow: 2px 2px 0 var(--bg); }
+.tagline { margin:4px 0 0; color: var(--ink); opacity:.82; font-size:13px; }
+.resource { background:var(--panel); border:3px solid var(--accent); padding:10px 14px; min-width:190px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.35); display:flex; align-items:center; gap:10px; }
+.resource img { width:48px; height:48px; }
+.resource .label { font-size:10px; opacity:.7; text-transform:uppercase; }
+.resource .value { font-size:24px; font-weight:bold; color:var(--accent2); }
+.stagebar { display:flex; gap:8px; margin-bottom:12px; }
+.stage { flex:1; background:var(--panel); border:2px solid var(--accent); padding:8px 10px; display:flex;
+  align-items:center; gap:8px; opacity:.6; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+.stage.active { opacity:1; border-color:var(--accent2); }
+.stage.done { opacity:.85; border-color:var(--accent2); }
+.stage img { width:32px; height:32px; }
+.stage b { font-size:11px; text-transform:uppercase; }
+.stage small { display:block; font-size:9px; opacity:.65; }
+main { display:grid; grid-template-columns: 1.25fr .9fr; gap:14px; }
+.panel { background:var(--panel); border:3px solid var(--accent); box-shadow: 0 6px 0 rgba(0,0,0,.35); padding:14px; }
+.yard { min-height:390px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+.yard:before { content:""; position:absolute; inset:0; background:
+  repeating-linear-gradient(0deg, transparent 0 6px, rgba(255,255,255,.02) 6px 7px); pointer-events:none; }
+.scene { position:relative; height:210px; margin:4px 0 8px; }
+.house { position:absolute; left:10px; bottom:12px; width:150px; height:150px; opacity:.95;
+  filter: drop-shadow(0 8px 0 rgba(0,0,0,.35)); }
+.pig { position:absolute; left:176px; bottom:12px; width:82px; height:82px; }
+.wolf { position:absolute; bottom:18px; width:72px; height:72px; transition:left .2s linear;
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,.4)); }
+.wolftrack { position:absolute; right:8px; bottom:0; width:56%; height:22px; background:rgba(0,0,0,.35);
+  border:2px solid var(--danger); }
+.wolftrack .fill { height:100%; width:0%; background:var(--danger); opacity:.55; }
+.wolftrack .mark { position:absolute; top:-22px; right:0; font-size:10px; color:var(--danger); }
+.bar { height:16px; background:rgba(0,0,0,.35); border:2px solid var(--accent); position:relative; margin-top:6px; }
+.bar .fill { height:100%; width:0%; background:var(--accent2); transition:width .12s linear; }
+.barrow { display:flex; justify-content:space-between; font-size:10px; margin-top:5px; opacity:.8; }
+button { font-family:inherit; cursor:pointer; border:0; }
+.gather { width:100%; margin-top:10px; background:var(--accent); color:var(--bg); border:3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink); padding:10px 14px; display:flex; align-items:center; justify-content:center;
+  gap:10px; font-weight:bold; text-transform:uppercase; font-size:15px; user-select:none; touch-action:manipulation; }
+.gather:active { transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+.gather img { width:34px; height:34px; }
+.gather small { font-weight:normal; opacity:.8; }
+.shop h2 { font-size:12px; text-transform:uppercase; letter-spacing:1px; margin:0 0 6px; color:var(--accent); }
+.card { display:flex; gap:9px; align-items:center; background:rgba(0,0,0,.16); border:2px solid var(--accent);
+  padding:7px; margin-bottom:7px; box-shadow:0 3px 0 rgba(0,0,0,.25); }
+.card img { width:40px; height:40px; flex:none; }
+.card .name { font-size:12px; font-weight:bold; }
+.card .desc { font-size:9px; opacity:.7; line-height:1.2; }
+.card .cost { margin-left:auto; text-align:right; font-size:10px; white-space:nowrap; }
+.buy { background:var(--accent2); color:var(--bg); border:2px solid var(--ink); padding:5px 7px;
+  font-size:9px; font-weight:bold; text-transform:uppercase; margin-left:6px; }
+.buy:disabled { opacity:.28; cursor:not-allowed; }
+.upcard { border-color:var(--accent2); }
+.upcard .buy { background:var(--accent); }
+footer { margin-top:12px; background:var(--panel); border:2px solid rgba(255,255,255,.12); padding:9px 12px;
+  min-height:40px; font-size:11px; line-height:1.4; opacity:.9; }
+#overlay { position:fixed; inset:0; background:rgba(0,0,0,.82); display:flex; align-items:center; justify-content:center;
+  z-index:50; text-align:center; padding:20px; }
+#overlay.hidden { display:none; }
+.modal { background:var(--panel); border:4px solid var(--accent2); padding:26px 30px; max-width:520px;
+  box-shadow: 0 10px 0 rgba(0,0,0,.5); }
+.modal h2 { margin:0 0 8px; color:var(--accent2); text-transform:uppercase; font-size:24px; }
+.modal p { font-size:13px; line-height:1.5; }
+.modal .houses { display:flex; justify-content:center; gap:8px; margin:12px 0; }
+.modal .houses img { width:52px; height:52px; }
+.modal button { margin-top:10px; background:var(--accent); color:var(--bg); border:3px solid var(--ink);
+  padding:8px 14px; font-weight:bold; text-transform:uppercase; }
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } header { flex-direction:column; } .wolftrack { width:48%; } }
+</style></head>
+<body><div class="wrap">
+<header>
+  <div><h1>Three Little Houses</h1><p class="tagline">Build fast. Build smart. Build before the wolf arrives.</p></div>
+  <div class="resource"><img class="pixel" id="resicon" alt=""><div><div class="label" id="reslabel"></div><div class="value" id="resvalue">0</div></div></div>
+</header>
+<div class="stagebar" id="stagebar"></div>
+<main>
+  <section class="panel yard">
+    <div class="scene">
+      <img class="pixel house" id="housesprite" alt="house">
+      <img class="pixel pig" id="pigsprite" alt="pig">
+      <div class="wolftrack"><div class="fill" id="wolffill"></div><span class="mark" id="wolfmark">WOLF</span></div>
+      <img class="pixel wolf" id="wolfsprite" alt="wolf">
+    </div>
+    <div>
+      <div class="bar"><div class="fill" id="housefill"></div></div>
+      <div class="barrow"><span id="housegoal">HOUSE 0%</span><span id="housetime">WOLF 0%</span></div>
+      <button class="gather" id="gather"><img class="pixel" id="clickicon" alt=""><span id="gatherlabel">GATHER</span> <small id="clickgain">+1</small></button>
+    </div>
+  </section>
+  <section class="panel shop">
+    <h2>BUILD</h2><div id="gens"></div>
+    <h2>UPGRADES</h2><div id="ups"></div>
+  </section>
+</main>
+<footer id="log"></footer>
+</div>
+<div id="overlay" class="hidden"><div class="modal" id="modal"></div></div>
+<script>
+const SPEC = {"title": "Three Little Houses", "tagline": "Build fast. Build smart. Build before the wolf arrives.", "narrative": "In a dusty paper diorama, three pig brothers race to raise homes before the Big Bad Wolf's deadline. Each house is a fragile prop standing between the pigs and the huffing dark. Only if all three stand can the story be rewritten.", "antagonist": "The Big Bad Wolf", "palette": ["#2b2f3a", "#e8dfc8", "#c96f4a", "#8fa68e", "#5a3a3a", "#f4efe2"], "sprites": {"pig": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABPklEQVR4nO3csU0DQRBAUQ45I6EPB45IXAoVkLkFt0DmnogI6IOEGFoY6a8QOt6LV7vy1yYj3912PJ2/7xY6Pazcbb33r7X73a/d7v8RMBIwEjASMBIwEjASMBIwOkwX/vUJY2r6O6YTixsYCRgJGAkYCRgJGAkYCRgJGB1WTxiXp8e1Gy72+vY5Wjft4gZGAkYCRgJGAkYCRgJGAkYCRuP/RKYTxvF6G637uL5Mj1567mV47nRicQMjASMBIwEjASMBIwEjASMBo/EkMjWdMKaTw+pzV3MDIwEjASMBIwEjASMBIwEjAaPt+bz2jfW9PJ015QZGAkYCRgJGAkYCRgJGAkYCRtv021l7eWN9yhvrv0TASMBIwEjASMBIwEjASMBo/HTW6q/f7oUbGAkYCRgJGAkYCRgJGAkYCRj9AFlIIWa25VwXAAAAAElFTkSuQmCC", "wolf": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABM0lEQVR4nO3coU0EURRAUSDrKAa1ZjvAo9Dg8NSAx0EJeIpAUQwaWnjhDsxkco7+2czePDE/b7Pnt6fT99nA59fk1H5cXc7OXfztY+yfgJGAkYCRgJGAkYCRgJGA0WF68O7xZnTu9ent1w/zH6bf4+N59j1MYCRgJGAkYCRgJGAkYCRgJGB0mO46jsMPnL7pb920iwmMBIwEjASMBIwEjASMBIwEjMY7kan7623fRF7el93ZmMBIwEjASMBIwEjASMBIwEjAaPGbyPRNf/rrp+PDtm82JjASMBIwEjASMBIwEjASMBIwWm0nstbuxE5kYwSMBIwEjASMBIwEjASMBIxW24nshQmMBIwEjASMBIwEjASMBIwEjBa/iezlv7OmTGAkYCRgJGAkYCRgJGAkYCRg9AN+AyCjT93JWQAAAABJRU5ErkJggg==", "house_straw": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABJUlEQVR4nO3bsU0DQRBAUUCXkdCHA+dE1EJEGS6DiFpogcB9OCGGFlb6gw6d3otPt9bXJHMr35/Ozz93Ozg/zr7v63v2fase9jn2OASMBIwEjASMBIwEjASMBIy26RdObxjT505vLCYwEjASMBIwEjASMBIwEjASMFreRPbaMKZNbywmMBIwEjASMBIwEjASMBIwEjDajrJhTFvtYgIjASMBIwEjASMBIwEjASMBo2312//Hy9Of/pD/5vXztvScCYwEjASMBIwEjASMBIwEjASMxv8ncrq8Lz13vbwd4lwTGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGI3fiazeOazeYUyfO80ERgJGAkYCRgJGAkYCRgJGAka/RYkYqsuLUuQAAAAASUVORK5CYII=", "house_wood": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABJUlEQVR4nO3bsU0DQRBAUUCXkdCHA+dE1EJEGS6DiFpogcB9OCGGFlb6gw6d3otPt9bXJHMr35/Ozz93Ozg/zr7v63v2fase9jn2OASMBIwEjASMBIwEjASMBIy26RdObxjT505vLCYwEjASMBIwEjASMBIwEjASMFreRPbaMKZNbywmMBIwEjASMBIwEjASMBIwEjDajrJhTFvtYgIjASMBIwEjASMBIwEjASMBo2312//Hy9Of/pD/5vXztvScCYwEjASMBIwEjASMBIwEjASMxv8ncrq8Lz13vbwd4lwTGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGI3fiazeOazeYUyfO80ERgJGAkYCRgJGAkYCRgJGAka/RYkYqsuLUuQAAAAASUVORK5CYII=", "house_brick": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABJUlEQVR4nO3bsU0DQRBAUUCXkdCHA+dE1EJEGS6DiFpogcB9OCGGFlb6gw6d3otPt9bXJHMr35/Ozz93Ozg/zr7v63v2fase9jn2OASMBIwEjASMBIwEjASMBIy26RdObxjT505vLCYwEjASMBIwEjASMBIwEjASMFreRPbaMKZNbywmMBIwEjASMBIwEjASMBIwEjDajrJhTFvtYgIjASMBIwEjASMBIwEjASMBo2312//Hy9Of/pD/5vXztvScCYwEjASMBIwEjASMBIwEjASMxv8ncrq8Lz13vbwd4lwTGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGI3fiazeOazeYUyfO80ERgJGAkYCRgJGAkYCRgJGAka/RYkYqsuLUuQAAAAASUVORK5CYII=", "res_straw": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg==", "res_wood": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg==", "res_brick": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg==", "gen_a": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg==", "gen_b": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg==", "gen_c": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABHklEQVR4nO3bsU1DMRRA0R/EHgyQghKJNgzAKCgDpMgAEaOwAG32YBJYweJaMkTn1F/215WbJ9m7/ePz98av3a3+gf9OwEjASMBIwEjASMBIwEjA6H7Vxp8fl6nrHV6PU9cb5QRGAkYCRgJGAkYCRgJGAkYCRtMnkdEJ4+v9vGTf2ROLExgJGAkYCRgJGAkYCRgJGAkYDU8isyeM69PL6NZjBvedPbE4gZGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgNFu9ov1VbezHt5OQ9+5nfXHCBgJGAkYCRgJGAkYCRgJGE2fREZ5sc62bQJmAkYCRgJGAkYCRgJGAkbLJpFb4QRGAkYCRgJGAkYCRgJGAkYCRj9irSMet3ks9wAAAABJRU5ErkJggg=="}, "stages": [{"id": "straw", "pig": "Pipkin", "house": "Straw Cottage", "resource": "Straw Tufts", "goal": 2600.0, "click": 1.0, "limit": 150.0, "intro": "Pipkin stacks loose straw in the pale light. The wolf's shadow already paces the diorama's edge.", "win": "The straw holds! Pipkin's cottage stands, and the wolf slinks off, baffled.", "gens": [{"id": "g1", "name": "Straw Bundle", "desc": "A tied sheaf of dry straw, quick to gather.", "cost": 12.0, "growth": 1.14, "prod": 3.124833878821106, "sprite": "gen_a"}, {"id": "g2", "name": "Thatch Frame", "desc": "A leaning frame where straw is woven tight.", "cost": 95.0, "growth": 1.15, "prod": 16.6657806870459, "sprite": "gen_b"}, {"id": "g3", "name": "Wind Winch", "desc": "A paper crank that stacks straw faster.", "cost": 620.0, "growth": 1.16, "prod": 83.32890343522949, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Sharpened Poke", "desc": "Pipkin's finger flicks straw into place twice as fast.", "cost": 120.0, "kind": "click", "target": null, "mult": 2.0}, {"id": "u2", "name": "Taut Thatch", "desc": "Bundles bind tighter, yielding more per harvest.", "cost": 540.0, "kind": "generator", "target": "g1", "mult": 2.0}], "milestones": [{"at": 0.5, "text": "Halfway there\u2014the wolf sniffs at the straw door."}, {"at": 0.95, "text": "One last knot! The cottage trembles but holds."}]}, {"id": "wood", "pig": "Bramble", "house": "Timber Lodge", "resource": "Pine Planks", "goal": 7500.0, "click": 1.0, "limit": 165.0, "intro": "Bramble hauls sap-sticky planks under a sage sky. The wolf circles, counting the minutes.", "win": "The lodge stands firm! Bramble's woodwork sings, and the wolf's breath fogs the paper glass.", "gens": [{"id": "g1", "name": "Plank Rack", "desc": "A rack where pine is split and stacked to dry.", "cost": 60.0, "growth": 1.15, "prod": 12.45190273337909, "sprite": "gen_a"}, {"id": "g2", "name": "Sawpit Crew", "desc": "Two pigs pull a paper saw through timber.", "cost": 480.0, "growth": 1.16, "prod": 62.25951366689545, "sprite": "gen_b"}, {"id": "g3", "name": "Steam Joiner", "desc": "A tiny boiler presses joints tight and true.", "cost": 3100.0, "growth": 1.18, "prod": 290.5443971121788, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Mallet Tap", "desc": "Bramble drives pegs home with a practiced thwack.", "cost": 340.0, "kind": "click", "target": null, "mult": 2.2}, {"id": "u2", "name": "Seasoned Pines", "desc": "Dried timber resists splitting and yields more.", "cost": 1800.0, "kind": "generator", "target": "g2", "mult": 2.5}], "milestones": [{"at": 0.5, "text": "Half the lodge framed\u2014the wolf paws at the door."}, {"at": 0.95, "text": "The last beam locks. Bramble grins through the dust."}]}, {"id": "brick", "pig": "Cobb", "house": "Brick Keep", "resource": "Clay Bricks", "goal": 16000.0, "click": 1.0, "limit": 180.0, "intro": "Cobb lays terracotta bricks in patient rows. The wolf's huff is coming, and the mortar is still wet.", "win": "The brick keep endures! Cobb's careful work outlasts the storm, and the wolf retreats into the diorama dark.", "gens": [{"id": "g1", "name": "Clay Pit", "desc": "A dug pit where wet clay is kneaded by hoof.", "cost": 220.0, "growth": 1.16, "prod": 66.26272554903778, "sprite": "gen_a"}, {"id": "g2", "name": "Brick Kiln", "desc": "A paper furnace that fires rows of hard brick.", "cost": 1600.0, "growth": 1.18, "prod": 300, "sprite": "gen_b"}, {"id": "g3", "name": "Mortar Mill", "desc": "A grinding wheel churns lime and sand smooth.", "cost": 9000.0, "growth": 1.2, "prod": 300, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Level Strike", "desc": "Cobb taps each brick true with a wooden level.", "cost": 1100.0, "kind": "click", "target": null, "mult": 2.5}, {"id": "u2", "name": "Reinforced Coursing", "desc": "Staggered rows lock tighter, doubling kiln output.", "cost": 4200.0, "kind": "generator", "target": "g2", "mult": 2.0}], "milestones": [{"at": 0.5, "text": "Half the keep rises\u2014the wolf's huff rattles the windows."}, {"at": 0.95, "text": "The final brick set. Cobb stands, and the wolf huffs in vain."}]}], "final": "Three houses. Three waves. The wolf is out of breath and out of ideas."};
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : Math.floor(n);
+let stage = 0, res = 0, click = 1, counts = [0,0,0], genMult = [1,1,1], globalMult = 1, owned = new Set();
+let stageStart = performance.now(), paused = true, done = false, last = performance.now(), holding = false, shown = new Set(), lastRender = 0;
+const st = () => SPEC.stages[stage];
+function production() { return st().gens.reduce((s,g,i)=>s + g.prod*counts[i]*genMult[i]*globalMult, 0); }
+function cost(i) { return st().gens[i].cost * Math.pow(st().gens[i].growth, counts[i]); }
+function resetStage() {
+  res = 0; click = st().click; counts = [0,0,0]; genMult = [1,1,1]; globalMult = 1; owned = new Set();
+  stageStart = performance.now(); paused = false; done = false; shown = new Set();
+  $('log').textContent = st().intro;
+  render(); 
+}
+function render() {
+  const s = st();
+  $('reslabel').textContent = s.resource;
+  $('resvalue').textContent = fmt(res);
+  $('resicon').src = SPEC.sprites['res_'+s.id];
+  $('housesprite').src = SPEC.sprites['house_'+s.id];
+  $('pigsprite').src = SPEC.sprites['pig'];
+  $('wolfsprite').src = SPEC.sprites['wolf'];
+  $('clickicon').src = SPEC.sprites['res_'+s.id];
+  $('gatherlabel').textContent = 'GATHER ' + s.resource;
+  $('clickgain').textContent = '+' + click.toFixed(1);
+  $('housefill').style.width = Math.min(100, 100*res/s.goal) + '%';
+  $('housegoal').textContent = 'HOUSE ' + Math.min(100, Math.floor(100*res/s.goal)) + '%';
+  const elapsed = (performance.now()-stageStart)/1000;
+  const wolf = Math.min(100, 100*elapsed/s.limit);
+  $('wolffill').style.width = wolf + '%';
+  $('housetime').textContent = 'WOLF ' + Math.floor(wolf) + '%';
+  $('wolfsprite').style.left = Math.max(8, 64 - 50*wolf/100) + '%';
+  $('stagebar').innerHTML = SPEC.stages.map((x,i)=>
+    `<div class="stage ${i===stage?'active':''} ${i<stage?'done':''}">
+      <img class="pixel" src="${SPEC.sprites['house_'+x.id]}">
+      <div><b>${i+1}. ${x.pig}</b><small>${x.house}</small></div>
+      ${i<stage?'<span style="margin-left:auto">✓</span>':''}
+    </div>`).join('');
+  $('gens').innerHTML = s.gens.map((g,i)=>{
+    const c = cost(i), can = res >= c && !done;
+    return `<div class="card"><img class="pixel" src="${SPEC.sprites[g.sprite]}">
+      <div><div class="name">${g.name}</div><div class="desc">${g.desc}</div></div>
+      <div class="cost">${fmt(c)}<br><span style="opacity:.6">+${(g.prod*genMult[i]*globalMult).toFixed(1)}/s</span></div>
+      <button class="buy" ${can?'':'disabled'} onclick="buyGen(${i})">BUY</button></div>`;
+  }).join('');
+  $('ups').innerHTML = s.ups.map((u,i)=>{
+    const has = owned.has(u.id), can = res >= u.cost && !has && !done;
+    return `<div class="card upcard"><div style="width:40px;text-align:center;font-size:20px">★</div>
+      <div><div class="name">${u.name}</div><div class="desc">${u.desc}</div></div>
+      <div class="cost">${fmt(u.cost)}<br><span style="opacity:.6">×${u.mult}</span></div>
+      <button class="buy" ${can?'':'disabled'} onclick="buyUp(${i})">${has?'OWNED':'BUY'}</button></div>`;
+  }).join('');
+  if (s.milestones) s.milestones.forEach((m,i)=>{
+    if (!shown.has(i) && res >= s.goal*m.at) { shown.add(i); $('log').textContent = m.text; }
+  });
+}
+function buyGen(i) { const c=cost(i); if(res<c) return; res-=c; counts[i]++; render(); }
+function buyUp(i) {
+  const u=st().ups[i]; if(owned.has(u.id)||res<u.cost) return; res-=u.cost; owned.add(u.id);
+  if(u.kind==='click') click*=u.mult; else if(u.kind==='global') globalMult*=u.mult;
+  else if(u.kind==='generator') { const idx=st().gens.findIndex(g=>g.id===u.target); if(idx>=0) genMult[idx]*=u.mult; }
+  render();
+}
+function showOverlay(title, body, button, action) {
+  paused = true;
+  $('modal').innerHTML = `<h2>${title}</h2><p>${body}</p>${button?`<button onclick="${action}">${button}</button>`:''}`;
+  $('overlay').classList.remove('hidden');
+}
+function nextStage() {
+  $('overlay').classList.add('hidden');
+  if (stage >= SPEC.stages.length-1) {
+    const houses = SPEC.stages.map(s=>`<img class="pixel" src="${SPEC.sprites['house_'+s.id]}">`).join('');
+    showOverlay('ALL THREE HOUSES STAND', SPEC.final + '<div class="houses">'+houses+'</div>', 'PLAY AGAIN', 'restart()');
+    paused = true; return;
+  }
+  stage++; resetStage();
+}
+function restart() { $('overlay').classList.add('hidden'); stage=0; resetStage(); }
+function lose() { showOverlay('THE WOLF GOT IN', 'The ' + st().house + ' did not hold. The wolf is already picking his teeth. Try again, pig.', 'TRY AGAIN', 'restart()'); }
+function tick(now) {
+  if (!paused && !done) {
+    const dt = Math.min(.1, (now-last)/1000); last = now;
+    res += production()*dt;
+    if (holding) res += click * 3.5 * dt;
+    const elapsed = (now-stageStart)/1000;
+    if (elapsed >= st().limit) { lose(); return; }
+    if (res >= st().goal) {
+      done = true; paused = true;
+      showOverlay('WAVE CLEARED', st().win, 'NEXT WAVE', 'nextStage()');
+    }
+    if (now - lastRender > 100) { render(); lastRender = now; }
+  }
+  requestAnimationFrame(tick);
+}
+$('gather').addEventListener('pointerdown', e => { e.preventDefault(); holding=true; res += click; render(); });
+window.addEventListener('pointerup', ()=> holding=false);
+window.addEventListener('pointercancel', ()=> holding=false);
+$('stagebar').addEventListener('click', ()=>{});
+resetStage(); last=performance.now(); requestAnimationFrame(tick);
+</script></body></html>

@@ -1,0 +1,441 @@
+[
+  {
+    "agent": "Director",
+    "output": {
+      "title": "Three Little Houses",
+      "tagline": "Build fast. The wolf keeps his promises.",
+      "narrative": "Three pigs, three nights, one appointment with the wolf. Straw buys speed, wood buys time, brick buys certainty \u2014 but every choice is measured against the knock at the door. Build the diorama, brace the walls, and make the deadline before the huff arrives.",
+      "antagonist_name": "The Appointment Wolf",
+      "palette_hint": [
+        "#8FA3B0",
+        "#C97B5A",
+        "#E8DCC8"
+      ]
+    },
+    "summary": "Set the art direction and the fable."
+  },
+  {
+    "agent": "Mechanics",
+    "output": {
+      "stages": [
+        {
+          "pig_name": "Pip",
+          "house_name": "Straw House",
+          "resource_name": "Straw",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "generators": [
+            {
+              "name": "Straw Bundle",
+              "desc": "A quick bundle, fast to gather.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Straw Weaver",
+              "desc": "Weaves straw into sturdy mats.",
+              "base_cost": 120,
+              "growth": 1.15,
+              "production": 6.0
+            },
+            {
+              "name": "Straw Scaffold",
+              "desc": "A rickety tower of straw.",
+              "base_cost": 800,
+              "growth": 1.16,
+              "production": 30.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Sharp Sickle",
+              "desc": "Cuts straw twice as fast.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Straw Mastery",
+              "desc": "All straw production boosted.",
+              "cost": 500,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "First bundle tied. Pip sneezes. The house wobbles. Keep going."
+            },
+            {
+              "at": 0.95,
+              "text": "The Wolf's shadow crosses the window. He's early. He's always early."
+            }
+          ],
+          "intro": "Pip's straw house: one night, one deadline, zero margin. Build fast, because the Appointment Wolf doesn't do reschedules.",
+          "win_text": "Pip's straw holds! The Wolf checks his watch, sighs, and moves down the lane."
+        },
+        {
+          "pig_name": "Bram",
+          "house_name": "Wood House",
+          "resource_name": "Wood",
+          "goal": 7500,
+          "click_power": 1.5,
+          "time_limit": 160,
+          "target_time": 110,
+          "generators": [
+            {
+              "name": "Wood Log",
+              "desc": "Sturdy logs for building.",
+              "base_cost": 50,
+              "growth": 1.14,
+              "production": 2.0
+            },
+            {
+              "name": "Sawmill",
+              "desc": "Processes logs into planks.",
+              "base_cost": 400,
+              "growth": 1.15,
+              "production": 15.0
+            },
+            {
+              "name": "Timber Yard",
+              "desc": "A yard full of seasoned wood.",
+              "base_cost": 2500,
+              "growth": 1.16,
+              "production": 80.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Steel Axe",
+              "desc": "Chop wood with greater force.",
+              "cost": 300,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Wood Workshop",
+              "desc": "All wood production increased.",
+              "cost": 1500,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.6
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Frames up, nails in. Bram says the boards are 'mostly straight.' Mostly."
+            },
+            {
+              "at": 0.95,
+              "text": "Dust falls from the rafters. That's not wind. That's a huff warming up."
+            }
+          ],
+          "intro": "Bram's wood house: sturdier than straw, slower than the Wolf. He's already on the lane, so make the beams count.",
+          "win_text": "Bram's planks hold the knock! The Wolf knocks twice, then three times, then just leaves."
+        },
+        {
+          "pig_name": "Clay",
+          "house_name": "Brick House",
+          "resource_name": "Brick",
+          "goal": 16000,
+          "click_power": 2.0,
+          "time_limit": 170,
+          "target_time": 120,
+          "generators": [
+            {
+              "name": "Brick Mold",
+              "desc": "Molds clay into bricks.",
+              "base_cost": 200,
+              "growth": 1.14,
+              "production": 5.0
+            },
+            {
+              "name": "Brick Kiln",
+              "desc": "Fires bricks to hardness.",
+              "base_cost": 1500,
+              "growth": 1.15,
+              "production": 40.0
+            },
+            {
+              "name": "Brick Factory",
+              "desc": "Mass-produces sturdy bricks.",
+              "base_cost": 8000,
+              "growth": 1.16,
+              "production": 200.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Heavy Trowel",
+              "desc": "Lay bricks with precision.",
+              "cost": 1000,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Brick Masonry",
+              "desc": "All brick production boosted.",
+              "cost": 4000,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.7
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Mortar, layer, mortar. Clay hums. The Wolf starts pacing the fence line."
+            },
+            {
+              "at": 0.95,
+              "text": "The gate creaks open. The Wolf clears his throat. One brick left to lay."
+            }
+          ],
+          "intro": "Clay's brick house: slow, heavy, certain. The Wolf is at the gate with an appointment and a lungful of certainty.",
+          "win_text": "Clay's brick stands! The Wolf huffs, puffs, checks his calendar, and cancels the whole thing."
+        }
+      ]
+    },
+    "summary": "Designed three waves and their economies."
+  },
+  {
+    "agent": "Narrative",
+    "output": {
+      "stage_flavor": {
+        "straw": {
+          "intro": "Pip's straw house: one night, one deadline, zero margin. Build fast, because the Appointment Wolf doesn't do reschedules.",
+          "win_text": "Pip's straw holds! The Wolf checks his watch, sighs, and moves down the lane.",
+          "milestones": [
+            "First bundle tied. Pip sneezes. The house wobbles. Keep going.",
+            "The Wolf's shadow crosses the window. He's early. He's always early."
+          ]
+        },
+        "wood": {
+          "intro": "Bram's wood house: sturdier than straw, slower than the Wolf. He's already on the lane, so make the beams count.",
+          "win_text": "Bram's planks hold the knock! The Wolf knocks twice, then three times, then just leaves.",
+          "milestones": [
+            "Frames up, nails in. Bram says the boards are 'mostly straight.' Mostly.",
+            "Dust falls from the rafters. That's not wind. That's a huff warming up."
+          ]
+        },
+        "brick": {
+          "intro": "Clay's brick house: slow, heavy, certain. The Wolf is at the gate with an appointment and a lungful of certainty.",
+          "win_text": "Clay's brick stands! The Wolf huffs, puffs, checks his calendar, and cancels the whole thing.",
+          "milestones": [
+            "Mortar, layer, mortar. Clay hums. The Wolf starts pacing the fence line.",
+            "The gate creaks open. The Wolf clears his throat. One brick left to lay."
+          ]
+        }
+      },
+      "final_win_text": "Three houses built, three deadlines met. The Appointment Wolf, huffing and puffing and thoroughly late, marks the calendar: 'Rescheduled \u2014 indefinitely.'"
+    },
+    "summary": "Wrote the three wave beats."
+  },
+  {
+    "agent": "UI Designer",
+    "output": {
+      "palette": [
+        "#2B2F3A",
+        "#8FA3B0",
+        "#E8DCC8",
+        "#C97B5A",
+        "#7A4A3A",
+        "#F4EFE4"
+      ],
+      "ui_notes": "Papercraft diorama layout: cream ink on dusty-blue panels with terracotta accents and charcoal cut-paper shadows; sprites get a soft 1px drop shadow and houses sit on torn-paper ground strips.",
+      "sprites": {
+        "pig": [
+          "00000000",
+          "00555000",
+          "05555500",
+          "05050500",
+          "05555500",
+          "00555000",
+          "00505000",
+          "00000000"
+        ],
+        "wolf": [
+          "05000050",
+          "05500550",
+          "05555550",
+          "05055050",
+          "05555550",
+          "00555500",
+          "05000500",
+          "00000000"
+        ],
+        "house_straw": [
+          "00022000",
+          "00222200",
+          "02222220",
+          "22222222",
+          "05555550",
+          "05055050",
+          "05555550",
+          "00000000"
+        ],
+        "house_wood": [
+          "00033000",
+          "00333300",
+          "03333330",
+          "33333333",
+          "05555550",
+          "05055050",
+          "05555550",
+          "00000000"
+        ],
+        "house_brick": [
+          "00044000",
+          "00444400",
+          "04444440",
+          "44444444",
+          "05555550",
+          "05055050",
+          "05555550",
+          "00000000"
+        ],
+        "res_straw": [
+          "00000000",
+          "00222000",
+          "02222200",
+          "00222000",
+          "02222200",
+          "00222000",
+          "00000000",
+          "00000000"
+        ],
+        "res_wood": [
+          "00000000",
+          "00330000",
+          "00033000",
+          "00003300",
+          "00033000",
+          "00330000",
+          "00000000",
+          "00000000"
+        ],
+        "res_brick": [
+          "00000000",
+          "04444000",
+          "04444000",
+          "00000000",
+          "00444400",
+          "00444400",
+          "00000000",
+          "00000000"
+        ],
+        "gen_a": [
+          "00000000",
+          "00222000",
+          "02222200",
+          "00222000",
+          "00555000",
+          "00505000",
+          "00555000",
+          "00000000"
+        ],
+        "gen_b": [
+          "00000000",
+          "00333000",
+          "03333300",
+          "00333000",
+          "00555000",
+          "05055050",
+          "05555550",
+          "00000000"
+        ],
+        "gen_c": [
+          "00000000",
+          "00444000",
+          "04444400",
+          "00444000",
+          "00555000",
+          "05555550",
+          "05055050",
+          "00000000"
+        ]
+      }
+    },
+    "summary": "Chose the palette and drew eleven sprites."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 60,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 480.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 160.0,
+        "brick": 170.0
+      },
+      "p25": 480.0,
+      "p75": 480.0,
+      "balance_error": 1.807,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "avg_purchases": 26.2,
+      "policy_medians": {
+        "greedy": 480.0,
+        "generator": 480.0,
+        "clicker": 480.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Balancer",
+    "output": {
+      "commentary": "All three waves fail survival (0%) and every run times out at 480s, with straw being the first wall at 150s median\u2014well past its 100s target\u2014so the pacing is not actually even despite the feedback. Straw needs the most help as the earliest bottleneck.",
+      "priority_wave": "straw"
+    },
+    "summary": "All three waves fail survival (0%) and every run times out at 480s, with straw being the first wall at 150s median\u2014well past its 100s target\u2014so the pacing is not actually even despite the feedback. Straw needs the most help as the earliest bottleneck."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 90,
+      "completion": 0.956,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 0.956
+      },
+      "median_time": 341.0,
+      "stage_medians": {
+        "straw": 103.0,
+        "wood": 115.5,
+        "brick": 123.2
+      },
+      "p25": 319.5,
+      "p75": 374.0,
+      "balance_error": 0.036,
+      "policy_spread": 73.5,
+      "diversity": 0.997,
+      "avg_purchases": 157.7,
+      "policy_medians": {
+        "greedy": 341.0,
+        "generator": 388.2,
+        "clicker": 314.8
+      },
+      "feedback": "The three-wave pace is close to target. Wave pacing is reasonably even."
+    },
+    "summary": "The three-wave pace is close to target. Wave pacing is reasonably even."
+  }
+]

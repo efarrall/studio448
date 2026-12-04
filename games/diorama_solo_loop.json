@@ -1,0 +1,1139 @@
+{
+  "variant_id": "diorama",
+  "title": "Three Little Houses",
+  "tagline": "Build fast. Build smart. Build before the wolf arrives.",
+  "narrative": "In a dusty paper diorama, three pig brothers race to raise homes before the Big Bad Wolf's deadline. Each house is a fragile prop standing between the pigs and the huffing dark. Only if all three stand can the story be rewritten.",
+  "antagonist_name": "The Big Bad Wolf",
+  "palette": [
+    "#2b2f3a",
+    "#e8dfc8",
+    "#c96f4a",
+    "#8fa68e",
+    "#5a3a3a",
+    "#f4efe2"
+  ],
+  "sprites": {
+    "pig": [
+      [
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      [
+        3,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      [
+        3,
+        5,
+        1,
+        5,
+        5,
+        1,
+        5,
+        3
+      ],
+      [
+        3,
+        5,
+        5,
+        3,
+        3,
+        5,
+        5,
+        3
+      ],
+      [
+        0,
+        3,
+        5,
+        5,
+        5,
+        5,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "wolf": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      [
+        4,
+        5,
+        5,
+        3,
+        3,
+        5,
+        5,
+        4
+      ],
+      [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      [
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    ],
+    "house_straw": [
+      [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        3,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        3,
+        3,
+        3,
+        4,
+        0
+      ],
+      [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "house_wood": [
+      [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        3,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        3,
+        3,
+        3,
+        4,
+        0
+      ],
+      [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "house_brick": [
+      [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        3,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        3,
+        3,
+        3,
+        4,
+        0
+      ],
+      [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "res_straw": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "res_wood": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "res_brick": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "gen_a": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "gen_b": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "gen_c": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "ui_notes": "Papercraft diorama UI: dusty charcoal-blue backdrop with cream cut-paper cards and soft drop shadows. Terracotta accent for active buttons and wave deadlines; sage secondary for resource meters and build progress; deep wolf-brown reserved for threats, timers, and the wolf sprite. Ink cream for text ",
+  "stages": [
+    {
+      "id": "straw",
+      "pig_name": "Pipkin",
+      "house_name": "Straw Cottage",
+      "resource_name": "Straw Tufts",
+      "goal": 2600.0,
+      "click_power": 1.0,
+      "time_limit": 150.0,
+      "target_time": 100.0,
+      "generators": [
+        {
+          "id": "g1",
+          "name": "Straw Bundle",
+          "desc": "A tied sheaf of dry straw, quick to gather.",
+          "base_cost": 12.0,
+          "growth": 1.14,
+          "production": 3.124833878821106,
+          "sprite": "gen_a"
+        },
+        {
+          "id": "g2",
+          "name": "Thatch Frame",
+          "desc": "A leaning frame where straw is woven tight.",
+          "base_cost": 95.0,
+          "growth": 1.15,
+          "production": 16.6657806870459,
+          "sprite": "gen_b"
+        },
+        {
+          "id": "g3",
+          "name": "Wind Winch",
+          "desc": "A paper crank that stacks straw faster.",
+          "base_cost": 620.0,
+          "growth": 1.16,
+          "production": 83.32890343522949,
+          "sprite": "gen_c"
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "u1",
+          "name": "Sharpened Poke",
+          "desc": "Pipkin's finger flicks straw into place twice as fast.",
+          "cost": 120.0,
+          "kind": "click",
+          "target": null,
+          "multiplier": 2.0
+        },
+        {
+          "id": "u2",
+          "name": "Taut Thatch",
+          "desc": "Bundles bind tighter, yielding more per harvest.",
+          "cost": 540.0,
+          "kind": "generator",
+          "target": "g1",
+          "multiplier": 2.0
+        }
+      ],
+      "milestones": [
+        {
+          "at": 0.5,
+          "text": "Halfway there\u2014the wolf sniffs at the straw door."
+        },
+        {
+          "at": 0.95,
+          "text": "One last knot! The cottage trembles but holds."
+        }
+      ],
+      "intro": "Pipkin stacks loose straw in the pale light. The wolf's shadow already paces the diorama's edge.",
+      "win_text": "The straw holds! Pipkin's cottage stands, and the wolf slinks off, baffled."
+    },
+    {
+      "id": "wood",
+      "pig_name": "Bramble",
+      "house_name": "Timber Lodge",
+      "resource_name": "Pine Planks",
+      "goal": 7500.0,
+      "click_power": 1.0,
+      "time_limit": 165.0,
+      "target_time": 110.0,
+      "generators": [
+        {
+          "id": "g1",
+          "name": "Plank Rack",
+          "desc": "A rack where pine is split and stacked to dry.",
+          "base_cost": 60.0,
+          "growth": 1.15,
+          "production": 12.45190273337909,
+          "sprite": "gen_a"
+        },
+        {
+          "id": "g2",
+          "name": "Sawpit Crew",
+          "desc": "Two pigs pull a paper saw through timber.",
+          "base_cost": 480.0,
+          "growth": 1.16,
+          "production": 62.25951366689545,
+          "sprite": "gen_b"
+        },
+        {
+          "id": "g3",
+          "name": "Steam Joiner",
+          "desc": "A tiny boiler presses joints tight and true.",
+          "base_cost": 3100.0,
+          "growth": 1.18,
+          "production": 290.5443971121788,
+          "sprite": "gen_c"
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "u1",
+          "name": "Mallet Tap",
+          "desc": "Bramble drives pegs home with a practiced thwack.",
+          "cost": 340.0,
+          "kind": "click",
+          "target": null,
+          "multiplier": 2.2
+        },
+        {
+          "id": "u2",
+          "name": "Seasoned Pines",
+          "desc": "Dried timber resists splitting and yields more.",
+          "cost": 1800.0,
+          "kind": "generator",
+          "target": "g2",
+          "multiplier": 2.5
+        }
+      ],
+      "milestones": [
+        {
+          "at": 0.5,
+          "text": "Half the lodge framed\u2014the wolf paws at the door."
+        },
+        {
+          "at": 0.95,
+          "text": "The last beam locks. Bramble grins through the dust."
+        }
+      ],
+      "intro": "Bramble hauls sap-sticky planks under a sage sky. The wolf circles, counting the minutes.",
+      "win_text": "The lodge stands firm! Bramble's woodwork sings, and the wolf's breath fogs the paper glass."
+    },
+    {
+      "id": "brick",
+      "pig_name": "Cobb",
+      "house_name": "Brick Keep",
+      "resource_name": "Clay Bricks",
+      "goal": 16000.0,
+      "click_power": 1.0,
+      "time_limit": 180.0,
+      "target_time": 135.0,
+      "generators": [
+        {
+          "id": "g1",
+          "name": "Clay Pit",
+          "desc": "A dug pit where wet clay is kneaded by hoof.",
+          "base_cost": 220.0,
+          "growth": 1.16,
+          "production": 66.26272554903778,
+          "sprite": "gen_a"
+        },
+        {
+          "id": "g2",
+          "name": "Brick Kiln",
+          "desc": "A paper furnace that fires rows of hard brick.",
+          "base_cost": 1600.0,
+          "growth": 1.18,
+          "production": 305.8279640724821,
+          "sprite": "gen_b"
+        },
+        {
+          "id": "g3",
+          "name": "Mortar Mill",
+          "desc": "A grinding wheel churns lime and sand smooth.",
+          "base_cost": 9000.0,
+          "growth": 1.2,
+          "production": 1223.3118562899283,
+          "sprite": "gen_c"
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "u1",
+          "name": "Level Strike",
+          "desc": "Cobb taps each brick true with a wooden level.",
+          "cost": 1100.0,
+          "kind": "click",
+          "target": null,
+          "multiplier": 2.5
+        },
+        {
+          "id": "u2",
+          "name": "Reinforced Coursing",
+          "desc": "Staggered rows lock tighter, doubling kiln output.",
+          "cost": 4200.0,
+          "kind": "generator",
+          "target": "g2",
+          "multiplier": 2.0
+        }
+      ],
+      "milestones": [
+        {
+          "at": 0.5,
+          "text": "Half the keep rises\u2014the wolf's huff rattles the windows."
+        },
+        {
+          "at": 0.95,
+          "text": "The final brick set. Cobb stands, and the wolf huffs in vain."
+        }
+      ],
+      "intro": "Cobb lays terracotta bricks in patient rows. The wolf's huff is coming, and the mortar is still wet.",
+      "win_text": "The brick keep endures! Cobb's careful work outlasts the storm, and the wolf retreats into the diorama dark."
+    }
+  ],
+  "final_win_text": "Three houses. Three waves. The wolf is out of breath and out of ideas.",
+  "source": "solo_loop",
+  "calls": 2,
+  "calibration": 7.16
+}

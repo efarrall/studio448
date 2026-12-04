@@ -1,0 +1,352 @@
+[
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "title": "Three Little Houses",
+      "tagline": "Build fast. The wolf is already at the door.",
+      "narrative": "Three papercraft pigs each get one night, one house, and one deadline before the wolf arrives to huff and puff. Harvest scraps, cut and fold your defenses, and push every house to the finish line before the timer burns down. Clear straw, wood, and brick in one tense run \u2014 or watch the diorama blow away.",
+      "antagonist_name": "Old Huff",
+      "stages": [
+        {
+          "pig_name": "Pip",
+          "house_name": "The Straw Cottage",
+          "resource_name": "Straw Scraps",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "intro": "Pip is fast and flighty, and the straw cottage is barely more than a folded paper tent. Gather straw scraps and tape them into shape before Old Huff arrives at sundown.",
+          "win_text": "The straw cottage holds just long enough \u2014 Pip escapes into the reeds, and the wolf storms off hungry.",
+          "generators": [
+            {
+              "name": "Twine Spool",
+              "desc": "Rolls loose straw into bindable bundles.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Paper Fence",
+              "desc": "A cut-paper windbreak that catches loose straw.",
+              "base_cost": 95,
+              "growth": 1.15,
+              "production": 3.2
+            },
+            {
+              "name": "Reed Thresher",
+              "desc": "Shakes the field for every last strand.",
+              "base_cost": 620,
+              "growth": 1.16,
+              "production": 11.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Tighter Knots",
+              "desc": "Pip ties straw twice as fast by hand.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Bundler Rig",
+              "desc": "Twine Spools and Paper Fences bundle in half the time.",
+              "cost": 400,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 1.8
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway \u2014 the walls stand, but the roof still flaps in the wind."
+            },
+            {
+              "at": 0.95,
+              "text": "Almost sealed! Old Huff's shadow stretches across the paper field."
+            }
+          ]
+        },
+        {
+          "pig_name": "Bram",
+          "house_name": "The Timber Lodge",
+          "resource_name": "Cordwood",
+          "goal": 7500,
+          "click_power": 2.0,
+          "time_limit": 165,
+          "target_time": 115,
+          "intro": "Bram is sturdy and stubborn, and the timber lodge needs real joints, not hope. Split cordwood, nail the frame, and brace the door before the wolf's second visit.",
+          "win_text": "The timber lodge groans but stands \u2014 Bram hurls the last log and Old Huff limps away.",
+          "generators": [
+            {
+              "name": "Splitting Maul",
+              "desc": "Cracks cordwood into clean paper planks.",
+              "base_cost": 60,
+              "growth": 1.15,
+              "production": 1.4
+            },
+            {
+              "name": "Sawpit Crew",
+              "desc": "Two pigs, one long saw, endless boards.",
+              "base_cost": 520,
+              "growth": 1.16,
+              "production": 7.5
+            },
+            {
+              "name": "Nail Foundry",
+              "desc": "Forges tiny paper nails by the fistful.",
+              "base_cost": 2400,
+              "growth": 1.17,
+              "production": 26.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Two-Handed Swing",
+              "desc": "Bram's click splits two logs at once.",
+              "cost": 350,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Whole-Mill Boost",
+              "desc": "Every timber operation speeds up.",
+              "cost": 1800,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.6
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway \u2014 the frame is pegged and the roof beams are up."
+            },
+            {
+              "at": 0.95,
+              "text": "Nearly braced! Old Huff circles the lodge, sniffing the joints."
+            }
+          ]
+        },
+        {
+          "pig_name": "Sable",
+          "house_name": "The Brick Keep",
+          "resource_name": "Clay Bricks",
+          "goal": 16000,
+          "click_power": 3.0,
+          "time_limit": 180,
+          "target_time": 130,
+          "intro": "Sable is patient and precise, and the brick keep is the last stand of the diorama. Fire clay bricks, mortar the courses, and finish the chimney before the wolf's final breath.",
+          "win_text": "The brick keep holds. Old Huff falls silent, and the three pigs cheer on the paper tabletop.",
+          "generators": [
+            {
+              "name": "Clay Pit",
+              "desc": "Sable digs and wedges raw paper clay.",
+              "base_cost": 140,
+              "growth": 1.16,
+              "production": 3.5
+            },
+            {
+              "name": "Brick Kiln",
+              "desc": "Fires soft bricks into hard little blocks.",
+              "base_cost": 1100,
+              "growth": 1.17,
+              "production": 17.0
+            },
+            {
+              "name": "Mortar Mixer",
+              "desc": "Spins sand and water into binding paste.",
+              "base_cost": 3000,
+              "growth": 1.18,
+              "production": 58.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Precise Trowel",
+              "desc": "Each click lays a perfect, double-thick course.",
+              "cost": 900,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.2
+            },
+            {
+              "name": "Kiln Overdrive",
+              "desc": "All brick production runs hot.",
+              "cost": 5000,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.7
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway \u2014 the walls are true and the mortar is setting."
+            },
+            {
+              "at": 0.95,
+              "text": "Only the chimney left! Old Huff draws the deepest breath of all."
+            }
+          ]
+        }
+      ],
+      "palette": [
+        "#2E3440",
+        "#4C566A",
+        "#D9A066",
+        "#8FA88B",
+        "#B5543F",
+        "#EDE4D3"
+      ],
+      "sprites": {
+        "pig": [
+          "..5555..",
+          ".555555.",
+          "5.55.55.",
+          "55555555",
+          "55.55.55",
+          "55555555",
+          ".555555.",
+          "..5..5.."
+        ],
+        "wolf": [
+          "..4..4..",
+          "..4444..",
+          ".444444.",
+          "44.44.44",
+          "44444444",
+          ".444444.",
+          "..4..4..",
+          ".4.44.4."
+        ],
+        "house_straw": [
+          "...22...",
+          "..2222..",
+          "..2222..",
+          ".222222.",
+          "22222222",
+          "22222222",
+          "22222222",
+          "22222222"
+        ],
+        "house_wood": [
+          "...33...",
+          "..3333..",
+          "..3333..",
+          ".333333.",
+          "33333333",
+          "33333333",
+          "33333333",
+          "33333333"
+        ],
+        "house_brick": [
+          "...44...",
+          "..4444..",
+          "..4444..",
+          ".444444.",
+          "44444444",
+          "44444444",
+          "44444444",
+          "44444444"
+        ],
+        "res_straw": [
+          "...22...",
+          "..2222..",
+          ".222222.",
+          "22222222",
+          ".2.22.2.",
+          "..2222..",
+          "...22...",
+          "........"
+        ],
+        "res_wood": [
+          "...33...",
+          "..3333..",
+          "..3333..",
+          ".333333.",
+          "33333333",
+          "3.3333.3",
+          "33333333",
+          "........"
+        ],
+        "res_brick": [
+          "44444444",
+          "4.4444.4",
+          "44444444",
+          "4.4444.4",
+          "44444444",
+          "4.4444.4",
+          "44444444",
+          "........"
+        ],
+        "gen_a": [
+          "...55...",
+          "..5..5..",
+          ".5.55.5.",
+          "5.5555.5",
+          "5.5555.5",
+          ".5.55.5.",
+          "..5..5..",
+          "...55..."
+        ],
+        "gen_b": [
+          "...22...",
+          "..2222..",
+          ".2.22.2.",
+          "22222222",
+          "22222222",
+          ".2.22.2.",
+          "..2222..",
+          "...22..."
+        ],
+        "gen_c": [
+          "...33...",
+          "..3333..",
+          ".3.33.3.",
+          "33333333",
+          "33333333",
+          ".3.33.3.",
+          "..3333..",
+          "...33..."
+        ]
+      },
+      "ui_notes": "Papercraft diorama UI: dusty charcoal-blue night backdrop (#2E3440) with slate panel cards (#4C566A) that carry a subtle torn-edge drop shadow. Terracotta (#D9A066) is the primary accent for timers, buttons and highlights; sage (#8FA88B) marks safe/cleared states and secondary labels; wolf danger red (#B5543F) is reserved for the huff-puff deadline bar and wolf threats; cream ink (#EDE4D3) is all text and icon strokes. Keep 2px cut-paper outlines, offset 1px shadows, and chunky 8x8 icons at 3x-4x scale. Wave headers show straw/wood/brick with their resource glyph; the deadline bar burns terracotta to danger red as the wolf nears."
+    },
+    "summary": "Designed all three waves and the art in one pass."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 120,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 495.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "p25": 495.0,
+      "p75": 495.0,
+      "balance_error": 1.79,
+      "policy_spread": 0.0,
+      "diversity": 0.58,
+      "avg_purchases": 26.7,
+      "policy_medians": {
+        "greedy": 495.0,
+        "generator": 495.0,
+        "clicker": 495.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  }
+]

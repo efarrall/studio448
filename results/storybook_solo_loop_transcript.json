@@ -1,0 +1,383 @@
+[
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "title": "The Three Little Pigs: Wolf at the Door",
+      "tagline": "Build fast, build warm, build before the wolf knocks.",
+      "narrative": "Three pigs, three houses, one very punctual wolf. Each pig must gather and build before the deadline howls at the door. Straw falls fast, wood holds a while, but only brick buys a peaceful night.",
+      "antagonist_name": "Bartholomew the Wolf",
+      "stages": [
+        {
+          "pig_name": "Pip",
+          "house_name": "The Straw Cottage",
+          "resource_name": "Straw",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "intro": "Pip has a sunny meadow, a fistful of straw, and absolutely no plan. The wolf is already stretching. Gather straw and raise something cottage-shaped before he arrives.",
+          "win_text": "The straw cottage stands, wobbly but proud. The wolf huffs, puffs, and politely reschedules. Pip is safe\u2014for now.",
+          "generators": [
+            {
+              "name": "Straw Bundle",
+              "desc": "A tidy armful of golden straw, gathered by hoof.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Piglet Helper",
+              "desc": "A small cousin who carries straw and hums off-key.",
+              "base_cost": 60,
+              "growth": 1.15,
+              "production": 2.5
+            },
+            {
+              "name": "Hay Wagon",
+              "desc": "A creaky cart that rolls in straw by the load.",
+              "base_cost": 320,
+              "growth": 1.16,
+              "production": 9.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Firm Hoof Grip",
+              "desc": "Pip squeezes straw harder. Each tap does more.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Bundled Tighter",
+              "desc": "Straw Bundles double their output.",
+              "cost": 300,
+              "kind": "generator",
+              "target": "g1",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! Pip can see the wolf's shadow on the hill."
+            },
+            {
+              "at": 0.95,
+              "text": "Almost there\u2014the cottage is nearly straw-tight!"
+            }
+          ]
+        },
+        {
+          "pig_name": "Bramble",
+          "house_name": "The Wood Lodge",
+          "resource_name": "Timber",
+          "goal": 7500,
+          "click_power": 2.0,
+          "time_limit": 165,
+          "target_time": 115,
+          "intro": "Bramble has a hatchet, a plan, and a nagging feeling that straw was a mistake. Timber takes longer, but it holds. Chop, haul, and nail before Bartholomew comes knocking.",
+          "win_text": "The wood lodge creaks but stands firm. The wolf's huff rattles the shutters\u2014and nothing else. Bramble grins and sharpens the hatchet.",
+          "generators": [
+            {
+              "name": "Sawpit",
+              "desc": "Two pigs, one saw, a steady stream of planks.",
+              "base_cost": 40,
+              "growth": 1.15,
+              "production": 2.0
+            },
+            {
+              "name": "Lumber Crew",
+              "desc": "A cheerful crew hauling logs from the treeline.",
+              "base_cost": 220,
+              "growth": 1.16,
+              "production": 8.0
+            },
+            {
+              "name": "Timber Mill",
+              "desc": "A waterwheel mill that turns logs into lumber.",
+              "base_cost": 1100,
+              "growth": 1.17,
+              "production": 26.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Sharpened Axe",
+              "desc": "Bramble's swings bite deeper into the wood.",
+              "cost": 400,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.2
+            },
+            {
+              "name": "Mill Upgrade",
+              "desc": "Timber Mills produce twice as much lumber.",
+              "cost": 1400,
+              "kind": "generator",
+              "target": "g3",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! The frame is up and the wolf is getting closer."
+            },
+            {
+              "at": 0.95,
+              "text": "Nearly done\u2014one more push and the lodge is sealed!"
+            }
+          ]
+        },
+        {
+          "pig_name": "Cornelius",
+          "house_name": "The Brick House",
+          "resource_name": "Bricks",
+          "goal": 16000,
+          "click_power": 4.0,
+          "time_limit": 180,
+          "target_time": 135,
+          "intro": "Cornelius is the sensible one. Clay, kiln, mortar\u2014the slow, sure way. The wolf is bringing his worst huff. Build the brick house and settle this once and for all.",
+          "win_text": "The brick house stands like a fortress. The wolf huffs, puffs, and slinks off to reconsider his career. Cornelius puts the kettle on.",
+          "generators": [
+            {
+              "name": "Clay Pit",
+              "desc": "Pigs stomping clay into usable bricks.",
+              "base_cost": 120,
+              "growth": 1.16,
+              "production": 6.0
+            },
+            {
+              "name": "Brick Kiln",
+              "desc": "A roaring kiln that fires bricks all day.",
+              "base_cost": 700,
+              "growth": 1.17,
+              "production": 22.0
+            },
+            {
+              "name": "Mortar Crew",
+              "desc": "A tireless crew laying courses of brick.",
+              "base_cost": 3000,
+              "growth": 1.18,
+              "production": 70.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Master Mason",
+              "desc": "Cornelius's trowel work quadruples each tap.",
+              "cost": 1000,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.5
+            },
+            {
+              "name": "Kiln Bellows",
+              "desc": "Hotter fires mean double brick output.",
+              "cost": 5000,
+              "kind": "generator",
+              "target": "g2",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! The walls are rising and the wolf is at the gate."
+            },
+            {
+              "at": 0.95,
+              "text": "Almost done\u2014mortar the last brick and it's over!"
+            }
+          ]
+        }
+      ],
+      "palette": [
+        "#2b2620",
+        "#e8d8b8",
+        "#d97b34",
+        "#5f7a4a",
+        "#8c3b2e",
+        "#f4ecd8"
+      ],
+      "sprites": {
+        "pig": [
+          "00111100",
+          "01333310",
+          "13344331",
+          "13343331",
+          "13333331",
+          "01333310",
+          "00133100",
+          "00100100"
+        ],
+        "wolf": [
+          "44000044",
+          "44444444",
+          "44544544",
+          "44444444",
+          "04444440",
+          "00444400",
+          "04044040",
+          "40000004"
+        ],
+        "house_straw": [
+          "00033000",
+          "00333300",
+          "03333330",
+          "33333333",
+          "01111110",
+          "01211210",
+          "01211210",
+          "01111110"
+        ],
+        "house_wood": [
+          "00033000",
+          "00333300",
+          "03333330",
+          "33333333",
+          "02222220",
+          "02122120",
+          "02122120",
+          "02222220"
+        ],
+        "house_brick": [
+          "00033000",
+          "00333300",
+          "03333330",
+          "33333333",
+          "03333330",
+          "03233230",
+          "03233230",
+          "03333330"
+        ],
+        "res_straw": [
+          "00000000",
+          "00330000",
+          "03333000",
+          "00333300",
+          "00033330",
+          "00003300",
+          "00000000",
+          "00000000"
+        ],
+        "res_wood": [
+          "00000000",
+          "02222000",
+          "02222000",
+          "02222000",
+          "02222000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "res_brick": [
+          "00000000",
+          "03333000",
+          "03333000",
+          "03333000",
+          "00000000",
+          "03333000",
+          "03333000",
+          "00000000"
+        ],
+        "gen_a": [
+          "00000000",
+          "00333000",
+          "03333300",
+          "03333300",
+          "00333000",
+          "00033000",
+          "00033000",
+          "00000000"
+        ],
+        "gen_b": [
+          "00000000",
+          "00033000",
+          "00333300",
+          "03333330",
+          "03333330",
+          "00333300",
+          "00033000",
+          "00000000"
+        ],
+        "gen_c": [
+          "00000000",
+          "03333330",
+          "03222230",
+          "03233230",
+          "03222230",
+          "03333330",
+          "00000000",
+          "00000000"
+        ]
+      },
+      "ui_notes": "Storybook Fable: parchment panels (#e8d8b8) on charcoal-brown night (#2b2620), ember orange (#d97b34) for actions and deadlines, moss green (#5f7a4a) for resources and growth, wolf-red (#8c3b2e) for danger and the wolf himself, cream ink (#f4ecd8) for all text and highlights. Rounded hand-painted frames, slight paper grain, warm drop shadows. Deadline meter uses ember-to-wolf-red gradient; wave banners read Straw / Wood / Brick with a tiny pig icon each. Keep contrast high for readability at 8x8 pixel scale."
+    },
+    "summary": "Designed all three waves and the art in one pass."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 120,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 495.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "p25": 495.0,
+      "p75": 495.0,
+      "balance_error": 1.773,
+      "policy_spread": 0.0,
+      "diversity": 0.59,
+      "avg_purchases": 31.4,
+      "policy_medians": {
+        "greedy": 495.0,
+        "generator": 495.0,
+        "clicker": 495.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "runs": 120,
+      "completion": 1.0,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "median_time": 350.5,
+      "stage_medians": {
+        "straw": 105.2,
+        "wood": 117.8,
+        "brick": 134.5
+      },
+      "p25": 330.8,
+      "p75": 372.9,
+      "balance_error": 0.027,
+      "policy_spread": 38.2,
+      "diversity": 0.986,
+      "avg_purchases": 206.0,
+      "policy_medians": {
+        "greedy": 349.5,
+        "generator": 372.0,
+        "clicker": 333.8
+      },
+      "feedback": "The three-wave pace is close to target. Wave pacing is reasonably even."
+    },
+    "summary": "Used the playtest tool alone and calibrated each wave."
+  }
+]

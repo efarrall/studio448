@@ -1,0 +1,383 @@
+[
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "title": "OINKSTORM: Three Little Bosses",
+      "tagline": "Huff. Puff. Grind.",
+      "narrative": "The Big Bad Wolf has gone full arcade boss and given each little pig a deadline: build your house before he blows the door in. Click, recruit, and upgrade through straw, wood, and brick while the CRT clock screams down. Three pigs, three houses, one very loud wolf.",
+      "antagonist_name": "The Big Bad Wolf",
+      "stages": [
+        {
+          "pig_name": "Pip",
+          "house_name": "Straw Shack",
+          "resource_name": "Straw",
+          "goal": 2600,
+          "click_power": 1.0,
+          "time_limit": 150,
+          "target_time": 100,
+          "intro": "Pip's straw is flimsy and the Wolf is already laughing. Click fast, stack straw, and pray the deadline is bluffing.",
+          "win_text": "Pip's straw shack holds! The Wolf storms off in a pixel tantrum.",
+          "generators": [
+            {
+              "name": "Straw Bundle",
+              "desc": "A tied handful of dry straw. Cheap, fast, mildly flammable.",
+              "base_cost": 12,
+              "growth": 1.14,
+              "production": 0.6
+            },
+            {
+              "name": "Hay Cart",
+              "desc": "A rickety cart hauling straw from the fields.",
+              "base_cost": 110,
+              "growth": 1.16,
+              "production": 4.0
+            },
+            {
+              "name": "Straw Crew",
+              "desc": "Three pigs stuffing walls at arcade speed.",
+              "base_cost": 900,
+              "growth": 1.18,
+              "production": 18.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Turbo Trowel",
+              "desc": "Pip clicks twice as hard. Hands hurt later.",
+              "cost": 120,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Hay Bailer",
+              "desc": "Hay Carts haul double straw per trip.",
+              "cost": 600,
+              "kind": "generator",
+              "target": "g2",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! The Wolf's first huff barely rattles the straw."
+            },
+            {
+              "at": 0.95,
+              "text": "Straw walls shaking! One final push before the puff!"
+            }
+          ]
+        },
+        {
+          "pig_name": "Brik",
+          "house_name": "Timber Fort",
+          "resource_name": "Planks",
+          "goal": 7500,
+          "click_power": 1.4,
+          "time_limit": 165,
+          "target_time": 115,
+          "intro": "Brik's wood frame is sturdier, but the Wolf brought backup lungs. Nail planks, hire carpenters, and beat the clock.",
+          "win_text": "The timber fort creaks but stands. The Wolf's puff fizzles into static.",
+          "generators": [
+            {
+              "name": "Plank Stack",
+              "desc": "A neat pile of sawed planks ready for nailing.",
+              "base_cost": 40,
+              "growth": 1.15,
+              "production": 1.2
+            },
+            {
+              "name": "Sawmill Crew",
+              "desc": "Two pigs and a rusty saw cutting planks nonstop.",
+              "base_cost": 450,
+              "growth": 1.17,
+              "production": 9.0
+            },
+            {
+              "name": "Nail Gunner",
+              "desc": "A pig with a nail gun and zero safety training.",
+              "base_cost": 2400,
+              "growth": 1.19,
+              "production": 34.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Power Hammer",
+              "desc": "Each click drives nails deeper and counts double.",
+              "cost": 350,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.0
+            },
+            {
+              "name": "Sawmill Overdrive",
+              "desc": "Sawmill Crews produce double planks.",
+              "cost": 1800,
+              "kind": "generator",
+              "target": "g2",
+              "multiplier": 2.0
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! The Wolf huffs; the planks just laugh."
+            },
+            {
+              "at": 0.95,
+              "text": "Fort creaking! Brace every plank before the final puff!"
+            }
+          ]
+        },
+        {
+          "pig_name": "Brick",
+          "house_name": "Brick Bastion",
+          "resource_name": "Bricks",
+          "goal": 16000,
+          "click_power": 2.0,
+          "time_limit": 180,
+          "target_time": 135,
+          "intro": "Final wave: Brick's red-hot brick bastion versus the Wolf's ultimate huff. Lay bricks, run kilns, and end this arcade siege.",
+          "win_text": "The brick bastion stands unshaken. The Wolf rage-quits back to the forest.",
+          "generators": [
+            {
+              "name": "Brick Mold",
+              "desc": "A simple mold pressing wet clay into bricks.",
+              "base_cost": 120,
+              "growth": 1.16,
+              "production": 3.0
+            },
+            {
+              "name": "Kiln Squad",
+              "desc": "Pigs feeding a roaring kiln that never sleeps.",
+              "base_cost": 1400,
+              "growth": 1.18,
+              "production": 24.0
+            },
+            {
+              "name": "Mega Mixer",
+              "desc": "An industrial mixer churning bricks by the ton.",
+              "base_cost": 3000,
+              "growth": 1.2,
+              "production": 80.0
+            }
+          ],
+          "upgrades": [
+            {
+              "name": "Diamond Trowel",
+              "desc": "Brick's clicks are legendary. Double mortar power.",
+              "cost": 900,
+              "kind": "click",
+              "target": null,
+              "multiplier": 2.5
+            },
+            {
+              "name": "Bastion Blueprint",
+              "desc": "All brick production surges by 1.5x.",
+              "cost": 5000,
+              "kind": "global",
+              "target": null,
+              "multiplier": 1.5
+            }
+          ],
+          "milestones": [
+            {
+              "at": 0.5,
+              "text": "Halfway! The Wolf's huff bounces off solid brick."
+            },
+            {
+              "at": 0.95,
+              "text": "Final mortar! One last click before the ultimate puff!"
+            }
+          ]
+        }
+      ],
+      "palette": [
+        "#0d0710",
+        "#241033",
+        "#ff2e88",
+        "#2ee6ff",
+        "#f2ff2e",
+        "#f4f0ff"
+      ],
+      "sprites": {
+        "pig": [
+          "..5555..",
+          "..5555..",
+          "..5555..",
+          "..5555..",
+          "..5555..",
+          "..5555..",
+          "..5555..",
+          "..5555.."
+        ],
+        "wolf": [
+          "..4444..",
+          "..4444..",
+          "..4444..",
+          "..4444..",
+          "..4444..",
+          "..4444..",
+          "..4444..",
+          "..4444.."
+        ],
+        "house_straw": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "house_wood": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "house_brick": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "res_straw": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "res_wood": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "res_brick": [
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333..",
+          "..3333.."
+        ],
+        "gen_a": [
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222.."
+        ],
+        "gen_b": [
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222.."
+        ],
+        "gen_c": [
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222..",
+          "..2222.."
+        ]
+      },
+      "ui_notes": "CRT arcade shell: near-black background with faint scanline rows every other pixel; chunky panel bars in deep purple with hot-pink 2px borders. HUD top: three wave pips (straw/wood/brick) turning cyan when cleared, hot-pink when active, acid-yellow flash on hit-stop. Big blocky counter bottom-left for resources, deadline timer bottom-right in danger yellow that strobes pink under 10s. Wolves enter from right with 4px screen shake and white flash frame. Text in light ink with 1px purple drop shadow; all caps, wide tracking. Accent pink for interactive buttons, cyan for confirmed, yellow for warnings."
+    },
+    "summary": "Designed all three waves and the art in one pass."
+  },
+  {
+    "agent": "Playtester",
+    "output": {
+      "runs": 120,
+      "completion": 0.0,
+      "stage_survival": {
+        "straw": 0.0,
+        "wood": 0.0,
+        "brick": 0.0
+      },
+      "median_time": 495.0,
+      "stage_medians": {
+        "straw": 150.0,
+        "wood": 165.0,
+        "brick": 180.0
+      },
+      "p25": 495.0,
+      "p75": 495.0,
+      "balance_error": 1.773,
+      "policy_spread": 0.0,
+      "diversity": 0.593,
+      "avg_purchases": 25.8,
+      "policy_medians": {
+        "greedy": 495.0,
+        "generator": 495.0,
+        "clicker": 495.0
+      },
+      "feedback": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+    },
+    "summary": "The wolf wins too often; the straw wave is the wall. Wave pacing is reasonably even."
+  },
+  {
+    "agent": "Solo Designer",
+    "output": {
+      "runs": 120,
+      "completion": 1.0,
+      "stage_survival": {
+        "straw": 1.0,
+        "wood": 1.0,
+        "brick": 1.0
+      },
+      "median_time": 353.5,
+      "stage_medians": {
+        "straw": 102.5,
+        "wood": 118.2,
+        "brick": 137.5
+      },
+      "p25": 336.6,
+      "p75": 375.4,
+      "balance_error": 0.024,
+      "policy_spread": 55.8,
+      "diversity": 0.999,
+      "avg_purchases": 175.6,
+      "policy_medians": {
+        "greedy": 353.5,
+        "generator": 388.0,
+        "clicker": 332.2
+      },
+      "feedback": "The three-wave pace is close to target. Wave pacing is reasonably even."
+    },
+    "summary": "Used the playtest tool alone and calibrated each wave."
+  }
+]
