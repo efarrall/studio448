@@ -199,16 +199,47 @@ footer {{ margin-top:12px; background:var(--panel); border:2px solid rgba(255,25
 const SPEC = {data};
 const $ = id => document.getElementById(id);
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : Math.floor(n);
-let stage = 0, res = 0, click = 1, counts = [0,0,0], genMult = [1,1,1], globalMult = 1, owned = new Set();
+let stage = 0, res = 0, click = 1, counts = [0,0,0], genMult = [1,1,1], globalMult = 1, owned = new Set(), shopDirty = true, lastPointer = 0;
 let stageStart = performance.now(), paused = true, done = false, last = performance.now(), holding = false, shown = new Set(), lastRender = 0;
 const st = () => SPEC.stages[stage];
 function production() {{ return st().gens.reduce((s,g,i)=>s + g.prod*counts[i]*genMult[i]*globalMult, 0); }}
 function cost(i) {{ return st().gens[i].cost * Math.pow(st().gens[i].growth, counts[i]); }}
 function resetStage() {{
   res = 0; click = st().click; counts = [0,0,0]; genMult = [1,1,1]; globalMult = 1; owned = new Set();
-  stageStart = performance.now(); paused = false; done = false; shown = new Set();
+  stageStart = performance.now(); paused = false; done = false; shown = new Set(); shopDirty = true;
   $('log').textContent = st().intro;
   render(); 
+}}
+function buildShop() {{
+  const s = st();
+  $('gens').innerHTML = s.gens.map((g,i)=>{{
+    const c = cost(i), can = res >= c && !done;
+    return `<div class="card"><img class="pixel" src="${{SPEC.sprites[g.sprite]}}">
+      <div><div class="name">${{g.name}}</div><div class="desc">${{g.desc}}</div></div>
+      <div class="cost">${{fmt(c)}}<br><span style="opacity:.6">+${{(g.prod*genMult[i]*globalMult).toFixed(1)}}/s</span></div>
+      <button class="buy" ${{can?'':'disabled'}} onclick="buyGen(${{i}})">BUY</button></div>`;
+  }}).join('');
+  $('ups').innerHTML = s.ups.map((u,i)=>{{
+    const has = owned.has(u.id), can = res >= u.cost && !has && !done;
+    return `<div class="card upcard"><div style="width:40px;text-align:center;font-size:20px">★</div>
+      <div><div class="name">${{u.name}}</div><div class="desc">${{u.desc}}</div></div>
+      <div class="cost">${{fmt(u.cost)}}<br><span style="opacity:.6">×${{u.mult}}</span></div>
+      <button class="buy" ${{can?'':'disabled'}} onclick="buyUp(${{i}})">${{has?'OWNED':'BUY'}}</button></div>`;
+  }}).join('');
+  shopDirty = false;
+}}
+function syncShop() {{
+  const s = st();
+  document.querySelectorAll('#gens .card').forEach((card,i)=>{{
+    const c = cost(i);
+    card.querySelector('.cost').innerHTML = fmt(c)+'<br><span style="opacity:.6">+'+(s.gens[i].prod*genMult[i]*globalMult).toFixed(1)+'/s</span>';
+    card.querySelector('.buy').disabled = res < c || done;
+  }});
+  document.querySelectorAll('#ups .card').forEach((card,i)=>{{
+    const u = s.ups[i];
+    card.querySelector('.buy').disabled = res < u.cost || owned.has(u.id) || done;
+    card.querySelector('.buy').textContent = owned.has(u.id) ? 'OWNED' : 'BUY';
+  }});
 }}
 function render() {{
   const s = st();
@@ -234,30 +265,18 @@ function render() {{
       <div><b>${{i+1}}. ${{x.pig}}</b><small>${{x.house}}</small></div>
       ${{i<stage?'<span style="margin-left:auto">✓</span>':''}}
     </div>`).join('');
-  $('gens').innerHTML = s.gens.map((g,i)=>{{
-    const c = cost(i), can = res >= c && !done;
-    return `<div class="card"><img class="pixel" src="${{SPEC.sprites[g.sprite]}}">
-      <div><div class="name">${{g.name}}</div><div class="desc">${{g.desc}}</div></div>
-      <div class="cost">${{fmt(c)}}<br><span style="opacity:.6">+${{(g.prod*genMult[i]*globalMult).toFixed(1)}}/s</span></div>
-      <button class="buy" ${{can?'':'disabled'}} onclick="buyGen(${{i}})">BUY</button></div>`;
-  }}).join('');
-  $('ups').innerHTML = s.ups.map((u,i)=>{{
-    const has = owned.has(u.id), can = res >= u.cost && !has && !done;
-    return `<div class="card upcard"><div style="width:40px;text-align:center;font-size:20px">★</div>
-      <div><div class="name">${{u.name}}</div><div class="desc">${{u.desc}}</div></div>
-      <div class="cost">${{fmt(u.cost)}}<br><span style="opacity:.6">×${{u.mult}}</span></div>
-      <button class="buy" ${{can?'':'disabled'}} onclick="buyUp(${{i}})">${{has?'OWNED':'BUY'}}</button></div>`;
-  }}).join('');
+  if (shopDirty) buildShop();
+  syncShop();
   if (s.milestones) s.milestones.forEach((m,i)=>{{
     if (!shown.has(i) && res >= s.goal*m.at) {{ shown.add(i); $('log').textContent = m.text; }}
   }});
 }}
-function buyGen(i) {{ const c=cost(i); if(res<c) return; res-=c; counts[i]++; render(); }}
+function buyGen(i) {{ const c=cost(i); if(res<c) return; res-=c; counts[i]++; shopDirty=true; render(); }}
 function buyUp(i) {{
   const u=st().ups[i]; if(owned.has(u.id)||res<u.cost) return; res-=u.cost; owned.add(u.id);
   if(u.kind==='click') click*=u.mult; else if(u.kind==='global') globalMult*=u.mult;
   else if(u.kind==='generator') {{ const idx=st().gens.findIndex(g=>g.id===u.target); if(idx>=0) genMult[idx]*=u.mult; }}
-  render();
+  shopDirty=true; render();
 }}
 function showOverlay(title, body, button, action) {{
   paused = true;
@@ -290,7 +309,11 @@ function tick(now) {{
   }}
   requestAnimationFrame(tick);
 }}
-$('gather').addEventListener('pointerdown', e => {{ e.preventDefault(); holding=true; res += click; render(); }});
+function gather() {{ res += click; render(); }}
+$('gather').addEventListener('pointerdown', e => {{ e.preventDefault(); lastPointer=performance.now(); holding=true; gather(); }});
+$('gather').addEventListener('click', e => {{ if (performance.now()-lastPointer > 450) gather(); }});
+document.querySelector('.scene').addEventListener('pointerdown', e => {{ e.preventDefault(); lastPointer=performance.now(); holding=true; gather(); }});
+window.addEventListener('keydown', e => {{ if (e.code==='Space' || e.code==='Enter') {{ e.preventDefault(); gather(); }} }});
 window.addEventListener('pointerup', ()=> holding=false);
 window.addEventListener('pointercancel', ()=> holding=false);
 $('stagebar').addEventListener('click', ()=>{{}});

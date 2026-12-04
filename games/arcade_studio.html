@@ -119,16 +119,47 @@ footer { margin-top:12px; background:var(--panel); border:2px solid rgba(255,255
 const SPEC = {"title": "STRAW, WOOD, BRICK", "tagline": "Build fast. The wolf is on a timer.", "narrative": "Three pigs, three waves, one hungry deadline. Each house buys the next breath: straw to wood to brick, each upgrade a race against a wolf who only gets closer. Clear all three before the knock, and maybe the fable gets a different ending.", "antagonist": "THE KNOCK", "palette": ["#0E0E12", "#1A2230", "#FF2E88", "#00E5FF", "#FFE36A", "#E8F0FF"], "sprites": {"pig": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABMUlEQVR4nO3bsUkEURRA0R0xXsHEbBuwBxuwAWuwAWuwExuwge3BBjQytIK1AYUH96OC58TD/3B5wT5mZ9vvL0+7hT5e7lYet9zF9dPS886WnvYPCRgJGAkYCRgJGAkYCRgJGG3TTeSvbxirTTcWExgJGAkYCRgJGAkYCRgJGAkYbae3+6XvRHa3h6XHLff8uvQ4ExgJGAkYCRgJGAkYCRgJGAkYnY+fHG4Y78eH0XNXN4/jq3/l3uHGYgIjASMBIwEjASMBIwEjASMBo/kmMjT9pT/dHFbfu5oJjASMBIwEjASMBIwEjASMBIz8OysygZGAkYCRgJGAkYCRgJGAkYCRL9a/4Yv1HyJgJGAkYCRgJGAkYCRgJGA03kT4mgmMBIwEjASMBIwEjASMBIwEjD4B86Ykx7gfx8oAAAAASUVORK5CYII=", "wolf": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABPklEQVR4nO3cvwnCQBxH8UTshAjauIK4kDPoPO7gQuIANrGwULA1LmDxxXf+4Xif+gjn41fkuGA7nDZDE5iu9smyalwP62jd6MP7qJ4BIQNCBoQMCBkQMiBkQMiA0DhdeDteonXdcv72Zr4h/R3NYxstcwIhA0IGhAwIGRAyIGRAyICQAaG262bRnUj8Bl+J9ETlBEIGhAwIGRAyIGRAyICQASEDQvGdSKqflH5iWYt72ec5gZABIQNCBoQMCBkQMiBkQMiAUPGTSPqmP4RfP7WjHdjN5zmBkAEhA0IGhAwIGRAyIGRAyIDQz+5Ezk12wujBXl7xTuTPGBAyIGRAyICQASEDQgaEDAj97E6kFk4gZEDIgJABIQNCBoQMCBkQMiBU/CRSzX9nhZxAyICQASEDQgaEDAgZEDIgZEDoCeNmIMLPBrsGAAAAAElFTkSuQmCC", "house_straw": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABKUlEQVR4nO3asUmDURSAUSPWCdjY2ruDcziDA+gMcRLncAd7wcrSCeIKD74rfwjn1D/vhY/bXF52+/3t6WoDv59Po+cdHt5Hz1t1vcmtF0TASMBIwEjASMBIwEjASMBoN72JTG8Y06Y3FhMYCRgJGAkYCRgJGAkYCRgJGC1vIue+YUxb3VhMYCRgJGAkYCRgJGAkYCRgJGC0O30/b/LvrEthAiMBIwEjASMBIwEjASMBIwGj9TeR+5f//i1n5fD1tvSdCYwEjASMBIwEjASMBIwEjASMbqYP/Pl4Xfru7vF4EfeawEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwGj8TWT1zWH1DWP63mkmMBIwEjASMBIwEjASMBIwEjD6AwkaHn1UjAzjAAAAAElFTkSuQmCC", "house_wood": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABKUlEQVR4nO3asUmDURSAUSPWCdjY2ruDcziDA+gMcRLncAd7wcrSCeIKD74rfwjn1D/vhY/bXF52+/3t6WoDv59Po+cdHt5Hz1t1vcmtF0TASMBIwEjASMBIwEjASMBoN72JTG8Y06Y3FhMYCRgJGAkYCRgJGAkYCRgJGC1vIue+YUxb3VhMYCRgJGAkYCRgJGAkYCRgJGC0O30/b/LvrEthAiMBIwEjASMBIwEjASMBIwGj9TeR+5f//i1n5fD1tvSdCYwEjASMBIwEjASMBIwEjASMbqYP/Pl4Xfru7vF4EfeawEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwGj8TWT1zWH1DWP63mkmMBIwEjASMBIwEjASMBIwEjD6AwkaHn1UjAzjAAAAAElFTkSuQmCC", "house_brick": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABKUlEQVR4nO3asUmDURSAUSPWCdjY2ruDcziDA+gMcRLncAd7wcrSCeIKD74rfwjn1D/vhY/bXF52+/3t6WoDv59Po+cdHt5Hz1t1vcmtF0TASMBIwEjASMBIwEjASMBoN72JTG8Y06Y3FhMYCRgJGAkYCRgJGAkYCRgJGC1vIue+YUxb3VhMYCRgJGAkYCRgJGAkYCRgJGC0O30/b/LvrEthAiMBIwEjASMBIwEjASMBIwGj9TeR+5f//i1n5fD1tvSdCYwEjASMBIwEjASMBIwEjASMbqYP/Pl4Xfru7vF4EfeawEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwGj8TWT1zWH1DWP63mkmMBIwEjASMBIwEjASMBIwEjD6AwkaHn1UjAzjAAAAAElFTkSuQmCC", "res_straw": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg==", "res_wood": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg==", "res_brick": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg==", "gen_a": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg==", "gen_b": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg==", "gen_c": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABG0lEQVR4nO3bsWkDMRiAUV1IaVwEd4Hs4w28SVbKBtnH4C6le2cFkU9wOLxXi9PxoeYHaTse3x6DP3vZ+weenYCRgJGAkYCRgJGAkYCRgNHrXhsfTh9Lv3f/uS793iwnMBIwEjASMBIwEjASMBIwEjBaPonMThi3w2Xpvu/ja2rd6onFCYwEjASMBIwEjASMBIwEjASMpieR1RPG9v05u/WUx3lu3eqJxQmMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMBIwEjASMttUv1ne7nXV3O+spCRgJGAkYCRgJGAkYCRgJGC2fRGZ5sc4YQ8BMwEjASMBIwEjASMBIwGi3SeS/cAIjASMBIwEjASMBIwEjASMBo1/pfh3mH7+oNgAAAABJRU5ErkJggg=="}, "stages": [{"id": "straw", "pig": "Pip", "house": "Straw Hut", "resource": "Straw", "goal": 2600.0, "click": 1.0, "limit": 150.0, "intro": "Pip's Straw Hut: 90 seconds of panic. The wolf is already at the door. Build fast, or become a pig in a blanket.", "win": "Straw stands! Pip squeals, 'I'm not bacon yet!' The wolf retreats, but he's already sniffing the wood.", "gens": [{"id": "g1", "name": "Straw Pile", "desc": "A loose heap of straw. Gathers straw slowly.", "cost": 12.0, "growth": 1.14, "prod": 2.6010044289690932, "sprite": "gen_a"}, {"id": "g2", "name": "Straw Bundle", "desc": "Tied straw bundles. Better yield.", "cost": 120.0, "growth": 1.15, "prod": 17.340029526460622, "sprite": "gen_b"}, {"id": "g3", "name": "Straw Stack", "desc": "A towering stack of straw. High output.", "cost": 800.0, "growth": 1.16, "prod": 86.70014763230311, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Sharpened Sticks", "desc": "Doubles straw gathering speed.", "cost": 120.0, "kind": "click", "target": null, "mult": 2.0}, {"id": "u2", "name": "Straw Multiplier", "desc": "All straw generators produce 50% more.", "cost": 500.0, "kind": "global", "target": null, "mult": 1.5}], "milestones": [{"at": 0.5, "text": "Sticks tied! The wolf is 50 meters out."}, {"at": 0.95, "text": "Roof thatched! The wolf is 20 meters out."}]}, {"id": "wood", "pig": "Brick", "house": "Wood Cabin", "resource": "Wood", "goal": 7500.0, "click": 1.5, "limit": 160.0, "intro": "Brick's Wood Cabin: 60 seconds. The wolf is at the gate. Nail fast, or you're kindling.", "win": "Wood holds! Brick grins, 'Not by the hair of my chinny-chin-chin!' The wolf limps off, but brick is next.", "gens": [{"id": "g1", "name": "Wood Pile", "desc": "A pile of logs. Steady wood supply.", "cost": 50.0, "growth": 1.14, "prod": 9.259477055776472, "sprite": "gen_a"}, {"id": "g2", "name": "Wood Cutter", "desc": "Automated saw. Chops wood faster.", "cost": 400.0, "growth": 1.15, "prod": 55.55686233465883, "sprite": "gen_b"}, {"id": "g3", "name": "Lumber Mill", "desc": "Processes logs into planks. High production.", "cost": 2500.0, "growth": 1.16, "prod": 277.78431167329416, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Iron Axe", "desc": "Doubles click power.", "cost": 300.0, "kind": "click", "target": null, "mult": 2.0}, {"id": "u2", "name": "Wood Multiplier", "desc": "All wood generators produce 50% more.", "cost": 1500.0, "kind": "global", "target": null, "mult": 1.5}], "milestones": [{"at": 0.5, "text": "Frame up! The wolf is 40 meters out."}, {"at": 0.95, "text": "Walls paneled! The wolf is 25 meters out."}]}, {"id": "brick", "pig": "Bacon", "house": "Brick Fortress", "resource": "Brick", "goal": 16000.0, "click": 2.0, "limit": 170.0, "intro": "Bacon's Brick Fortress: 30 seconds. The wolf is at the door. Mortar fast, or you're ham.", "win": "Brick holds! Bacon roars, 'I'm the boss now!' The wolf flees, tail between his legs.", "gens": [{"id": "g1", "name": "Brick Mold", "desc": "Forms basic bricks. Slow but steady.", "cost": 200.0, "growth": 1.14, "prod": 41.95393336146497, "sprite": "gen_a"}, {"id": "g2", "name": "Brick Kiln", "desc": "Fires bricks at high temperature. Faster production.", "cost": 1500.0, "growth": 1.15, "prod": 209.76966680732485, "sprite": "gen_b"}, {"id": "g3", "name": "Brick Factory", "desc": "Mass-produces bricks. Massive output.", "cost": 10000.0, "growth": 1.16, "prod": 300, "sprite": "gen_c"}], "ups": [{"id": "u1", "name": "Steel Trowel", "desc": "Doubles click power.", "cost": 800.0, "kind": "click", "target": null, "mult": 2.0}, {"id": "u2", "name": "Brick Multiplier", "desc": "All brick generators produce 50% more.", "cost": 4000.0, "kind": "global", "target": null, "mult": 1.5}], "milestones": [{"at": 0.5, "text": "Foundation laid! The wolf is 30 meters out."}, {"at": 0.95, "text": "Walls up! The wolf is 15 meters out."}]}], "final": "The wolf retreats! Three pigs, three houses, one different ending. The fable is rewritten: no huffing, no puffing, just victory."};
 const $ = id => document.getElementById(id);
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : Math.floor(n);
-let stage = 0, res = 0, click = 1, counts = [0,0,0], genMult = [1,1,1], globalMult = 1, owned = new Set();
+let stage = 0, res = 0, click = 1, counts = [0,0,0], genMult = [1,1,1], globalMult = 1, owned = new Set(), shopDirty = true, lastPointer = 0;
 let stageStart = performance.now(), paused = true, done = false, last = performance.now(), holding = false, shown = new Set(), lastRender = 0;
 const st = () => SPEC.stages[stage];
 function production() { return st().gens.reduce((s,g,i)=>s + g.prod*counts[i]*genMult[i]*globalMult, 0); }
 function cost(i) { return st().gens[i].cost * Math.pow(st().gens[i].growth, counts[i]); }
 function resetStage() {
   res = 0; click = st().click; counts = [0,0,0]; genMult = [1,1,1]; globalMult = 1; owned = new Set();
-  stageStart = performance.now(); paused = false; done = false; shown = new Set();
+  stageStart = performance.now(); paused = false; done = false; shown = new Set(); shopDirty = true;
   $('log').textContent = st().intro;
   render(); 
+}
+function buildShop() {
+  const s = st();
+  $('gens').innerHTML = s.gens.map((g,i)=>{
+    const c = cost(i), can = res >= c && !done;
+    return `<div class="card"><img class="pixel" src="${SPEC.sprites[g.sprite]}">
+      <div><div class="name">${g.name}</div><div class="desc">${g.desc}</div></div>
+      <div class="cost">${fmt(c)}<br><span style="opacity:.6">+${(g.prod*genMult[i]*globalMult).toFixed(1)}/s</span></div>
+      <button class="buy" ${can?'':'disabled'} onclick="buyGen(${i})">BUY</button></div>`;
+  }).join('');
+  $('ups').innerHTML = s.ups.map((u,i)=>{
+    const has = owned.has(u.id), can = res >= u.cost && !has && !done;
+    return `<div class="card upcard"><div style="width:40px;text-align:center;font-size:20px">★</div>
+      <div><div class="name">${u.name}</div><div class="desc">${u.desc}</div></div>
+      <div class="cost">${fmt(u.cost)}<br><span style="opacity:.6">×${u.mult}</span></div>
+      <button class="buy" ${can?'':'disabled'} onclick="buyUp(${i})">${has?'OWNED':'BUY'}</button></div>`;
+  }).join('');
+  shopDirty = false;
+}
+function syncShop() {
+  const s = st();
+  document.querySelectorAll('#gens .card').forEach((card,i)=>{
+    const c = cost(i);
+    card.querySelector('.cost').innerHTML = fmt(c)+'<br><span style="opacity:.6">+'+(s.gens[i].prod*genMult[i]*globalMult).toFixed(1)+'/s</span>';
+    card.querySelector('.buy').disabled = res < c || done;
+  });
+  document.querySelectorAll('#ups .card').forEach((card,i)=>{
+    const u = s.ups[i];
+    card.querySelector('.buy').disabled = res < u.cost || owned.has(u.id) || done;
+    card.querySelector('.buy').textContent = owned.has(u.id) ? 'OWNED' : 'BUY';
+  });
 }
 function render() {
   const s = st();
@@ -154,30 +185,18 @@ function render() {
       <div><b>${i+1}. ${x.pig}</b><small>${x.house}</small></div>
       ${i<stage?'<span style="margin-left:auto">✓</span>':''}
     </div>`).join('');
-  $('gens').innerHTML = s.gens.map((g,i)=>{
-    const c = cost(i), can = res >= c && !done;
-    return `<div class="card"><img class="pixel" src="${SPEC.sprites[g.sprite]}">
-      <div><div class="name">${g.name}</div><div class="desc">${g.desc}</div></div>
-      <div class="cost">${fmt(c)}<br><span style="opacity:.6">+${(g.prod*genMult[i]*globalMult).toFixed(1)}/s</span></div>
-      <button class="buy" ${can?'':'disabled'} onclick="buyGen(${i})">BUY</button></div>`;
-  }).join('');
-  $('ups').innerHTML = s.ups.map((u,i)=>{
-    const has = owned.has(u.id), can = res >= u.cost && !has && !done;
-    return `<div class="card upcard"><div style="width:40px;text-align:center;font-size:20px">★</div>
-      <div><div class="name">${u.name}</div><div class="desc">${u.desc}</div></div>
-      <div class="cost">${fmt(u.cost)}<br><span style="opacity:.6">×${u.mult}</span></div>
-      <button class="buy" ${can?'':'disabled'} onclick="buyUp(${i})">${has?'OWNED':'BUY'}</button></div>`;
-  }).join('');
+  if (shopDirty) buildShop();
+  syncShop();
   if (s.milestones) s.milestones.forEach((m,i)=>{
     if (!shown.has(i) && res >= s.goal*m.at) { shown.add(i); $('log').textContent = m.text; }
   });
 }
-function buyGen(i) { const c=cost(i); if(res<c) return; res-=c; counts[i]++; render(); }
+function buyGen(i) { const c=cost(i); if(res<c) return; res-=c; counts[i]++; shopDirty=true; render(); }
 function buyUp(i) {
   const u=st().ups[i]; if(owned.has(u.id)||res<u.cost) return; res-=u.cost; owned.add(u.id);
   if(u.kind==='click') click*=u.mult; else if(u.kind==='global') globalMult*=u.mult;
   else if(u.kind==='generator') { const idx=st().gens.findIndex(g=>g.id===u.target); if(idx>=0) genMult[idx]*=u.mult; }
-  render();
+  shopDirty=true; render();
 }
 function showOverlay(title, body, button, action) {
   paused = true;
@@ -210,7 +229,11 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-$('gather').addEventListener('pointerdown', e => { e.preventDefault(); holding=true; res += click; render(); });
+function gather() { res += click; render(); }
+$('gather').addEventListener('pointerdown', e => { e.preventDefault(); lastPointer=performance.now(); holding=true; gather(); });
+$('gather').addEventListener('click', e => { if (performance.now()-lastPointer > 450) gather(); });
+document.querySelector('.scene').addEventListener('pointerdown', e => { e.preventDefault(); lastPointer=performance.now(); holding=true; gather(); });
+window.addEventListener('keydown', e => { if (e.code==='Space' || e.code==='Enter') { e.preventDefault(); gather(); } });
 window.addEventListener('pointerup', ()=> holding=false);
 window.addEventListener('pointercancel', ()=> holding=false);
 $('stagebar').addEventListener('click', ()=>{});
