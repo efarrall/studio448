@@ -1,0 +1,70 @@
+[
+  {
+    "run": 1,
+    "studio": {
+      "completion": 1.0,
+      "median_time": 331.2,
+      "balance_error": 0.015,
+      "design_score": 4.25,
+      "visual": 0.834
+    },
+    "solo_loop": {
+      "completion": 1.0,
+      "median_time": 344.5,
+      "balance_error": 0.008,
+      "design_score": 4.0,
+      "visual": 0.862
+    }
+  },
+  {
+    "run": 2,
+    "studio": {
+      "completion": 1.0,
+      "median_time": 340.0,
+      "balance_error": 0.013,
+      "design_score": 4.25,
+      "visual": 0.847
+    },
+    "solo_loop": {
+      "completion": 0.9,
+      "median_time": 345.2,
+      "balance_error": 0.005,
+      "design_score": 4.0,
+      "visual": 0.883
+    }
+  },
+  {
+    "run": 3,
+    "studio": {
+      "completion": 1.0,
+      "median_time": 337.5,
+      "balance_error": 0.027,
+      "design_score": 4.0,
+      "visual": 0.756
+    },
+    "solo_loop": {
+      "completion": 1.0,
+      "median_time": 338.8,
+      "balance_error": 0.033,
+      "design_score": 4.25,
+      "visual": 0.851
+    }
+  },
+  {
+    "run": 4,
+    "studio": {
+      "completion": 1.0,
+      "median_time": 331.8,
+      "balance_error": 0.004,
+      "design_score": 4.5,
+      "visual": 0.844
+    },
+    "solo_loop": {
+      "completion": 1.0,
+      "median_time": 348.0,
+      "balance_error": 0.017,
+      "design_score": 4.0,
+      "visual": 0.857
+    }
+  }
+]

@@ -35,18 +35,23 @@ Three art directions × three conditions, 120 headless bot runs per game
 
 | Condition | Completion | Median | Balance error | Design | Visual | Calls |
 |---|---:|---:|---:|---:|---:|---:|
-| **Studio 448** (6 agents + loop) | **96%** | 336s | **0.03** | 4.00 | **0.91** | 5 |
+| **Studio 448** (6 roles: 4 generative + advisory Balancer + deterministic playtester) | **96%** | 336s | **0.03** | 4.00 | **0.91** | 5 |
 | Solo + playtest tool | 91% | 355s | 0.12 | 4.00 | 0.87 | 2 |
 | Solo one-shot | 0% | 495s | 1.80 | 4.00 | 0.90 | 2 |
 
 - One-shot designs are creative but **not playable**: the wolf always wins.
 - The playtest/balance loop is the main driver (0% → 91%).
-- The full studio adds a smaller robustness/polish edge: +5 points completion,
-  4× lower balance error, slightly better visual score, at 2.5× the calls.
+- The full studio adds a **small and fragile** edge: +5 points completion in the
+  original grid, 4× lower balance error, at 2.5× the calls.
+- A five-run repeat of the Diorama cell gave 98.8% studio vs 92.7% solo+tool.
+  The original 73% solo run was an outlier; averaging that cell over repeats cuts
+  the overall completion advantage to under one point.
+- A five-call solo self-refine baseline reached 92.1%, close to the studio's
+  96.4%, so much of the remaining gain is call budget rather than role count.
 - Blind design scores tie. The honest story is “the loop makes it playable; the
-  studio adds reliability and polish,” not “more agents are always better.”
+  studio adds a small completion/balance edge, not better design.”
 
-Full tables: `results/eval.md` · report: `report/Studio448_report.pdf` (10 pages).
+Full tables: `results/eval.md` · report: `report/Studio448_report.docx` (6 pages).
 
 ## How it works
 
@@ -90,8 +95,8 @@ studio/render.py     self-contained playable HTML + report previews
 studio/eval.py       generation, blind judge, metrics, eval.md
 studio/figures.py    architecture/results/stage figures
 games/               9 playable HTML builds
-results/             eval.json, eval.md, previews, transcripts
-report/              Studio448_report.pdf (10 pages) + HTML source
+results/             eval.json, eval.md, previews, transcripts, repeat_diorama.json, solo_refine.json
+report/              Studio448_report.docx (6 pages) + PDF preview and HTML source
 ```
 
 ## Limitations
